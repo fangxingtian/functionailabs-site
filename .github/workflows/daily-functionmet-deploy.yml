@@ -1,0 +1,58 @@
+name: Daily 05:30 UTC FunctionMet Refresh & Cloudflare Pages Deploy
+
+on:
+  schedule:
+    # Runs daily at 05:30 UTC
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  deployments: write
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install NumPy (only external dependency)
+        run: pip install numpy
+
+      - name: Run unit tests (GR4H + Multi-Hazard Engine)
+        working-directory: copilot
+        run: |
+          python3 -c "import tests.test_gr4h as t1, tests.test_risk_engine as t2; [getattr(t1, f)() for f in dir(t1) if f.startswith('test_')]; [getattr(t2, f)() for f in dir(t2) if f.startswith('test_')]; print('ALL UNIT TESTS PASSED')"
+
+      - name: Fetch live UK forecasts + EA river gauge & export live_status.json
+        working-directory: copilot
+        run: |
+          python3 run_briefing.py \
+            --config config/sites.json \
+            --prefix live_briefing \
+            --export-json ../site/functionmet/data/live_status.json
+
+      - name: Commit updated live_status.json
+        run: |
+          git config user.name "FunctionMet Bot"
+          git config user.email "bot@functionailabs.com"
+          git add site/functionmet/data/live_status.json
+          if git diff --staged --quiet; then
+            echo "No status change to commit."
+          else
+            git commit -m "chore(functionmet): daily 05:30 UTC live UK status refresh"
+            git push
+          fi
+
+      - name: Deploy site/ to Cloudflare Pages (functionailabs)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=functionailabs --branch=main

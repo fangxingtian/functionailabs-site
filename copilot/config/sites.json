@@ -1,0 +1,78 @@
+{
+  "catchment": {
+    "name": "River Ock at Abingdon (NRFA 39081)",
+    "lat": 51.6710,
+    "lon": -1.2828,
+    "area_km2": 233.5978125,
+    "preferred_ea_river": "Ock",
+    "calibration_provenance": "K3-RELEASE-001 (2010-2015 holdout: KGE 0.954, NSE 0.912, RMSE 0.559 m3/s)"
+  },
+  "hazard_defaults": {
+    "wind_amber_mph": 35.0,
+    "wind_red_mph": 45.0,
+    "frost_amber_c": 2.0,
+    "frost_red_c": 0.0
+  },
+  "sites": [
+    {
+      "id": "SITE-CON-01",
+      "name": "Abingdon Construction Yard",
+      "vertical": "Construction & Outdoor Ops",
+      "amber_m3_s": 5.5,
+      "red_m3_s": 9.0,
+      "naive_rain_alert_24h_mm": 20.0,
+      "wind_amber_mph": 35.0,
+      "wind_red_mph": 45.0,
+      "frost_amber_c": 2.0,
+      "frost_red_c": 0.0,
+      "amber_action": "Inspect site perimeter drainage and stage dewatering pumps; brief site supervisor before 06:30.",
+      "red_action": "Pause low-lying groundworks and move plant/materials above floodplain apron before peak window.",
+      "green_action": "Normal site operations; no weather-related crew adjustments needed.",
+      "wind_amber_action": "Review crane & working-at-height plan; brief banksmen on gust windows.",
+      "wind_red_action": "Suspend crane lifts & scaffolding work during peak gust window (>45 mph).",
+      "frost_amber_action": "Check dawn walkway grit and concrete pour temperature limits.",
+      "frost_red_action": "Delay exterior concrete pours and grit site access paths before 06:00.",
+      "notify_channel": "Slack #site-ops-abingdon + Site Supervisor SMS"
+    },
+    {
+      "id": "SITE-LOG-02",
+      "name": "Oxfordshire Delivery Corridor (A34 / Ock Crossings)",
+      "vertical": "Regional Logistics & Fleet Dispatch",
+      "amber_m3_s": 7.0,
+      "red_m3_s": 11.5,
+      "naive_rain_alert_24h_mm": 22.0,
+      "wind_amber_mph": 40.0,
+      "wind_red_mph": 50.0,
+      "frost_amber_c": 1.5,
+      "frost_red_c": 0.0,
+      "amber_action": "Flag potential standing water on rural B-road approaches; add 15-min buffer to morning dispatch slots.",
+      "red_action": "Reroute vans away from low-lying Ock valley crossings and issue proactive customer ETA updates.",
+      "green_action": "All primary and secondary delivery corridors clear.",
+      "wind_amber_action": "Advise high-sided van drivers on exposed A34 viaduct/corridor gusts.",
+      "wind_red_action": "Restrict empty high-sided dispatches during peak gusts (>50 mph) and notify customers.",
+      "frost_amber_action": "Issue rural black-ice caution for pre-08:00 Oxfordshire drops.",
+      "frost_red_action": "Shift early rural drops by 30 min post-grit and send proactive ETA advisory.",
+      "notify_channel": "Teams #dispatch-oxon + Customer Delay Template"
+    },
+    {
+      "id": "SITE-PRO-03",
+      "name": "Thames Valley Managed Property Portfolio",
+      "vertical": "Multi-Site Property & Facilities",
+      "amber_m3_s": 4.5,
+      "red_m3_s": 8.0,
+      "naive_rain_alert_24h_mm": 18.0,
+      "wind_amber_mph": 40.0,
+      "wind_red_mph": 50.0,
+      "frost_amber_c": 2.0,
+      "frost_red_c": 0.0,
+      "amber_action": "Run pre-event culvert/gully inspection on ground-floor riverside units and alert on-call facilities lead.",
+      "red_action": "Activate flood-door checklist for vulnerable units and notify tenants with emergency contact card.",
+      "green_action": "No preventative weather triage required across portfolio.",
+      "wind_amber_action": "Schedule post-wind visual check of vulnerable roofs, signage, and courtyard trees.",
+      "wind_red_action": "Put emergency roofing/tree contractor on standby and issue tenant wind safety notice.",
+      "frost_amber_action": "Put gritting contractor on standby for overnight car parks and steps.",
+      "frost_red_action": "Dispatch overnight gritting crew before 05:30 and check exposed external pipework.",
+      "notify_channel": "Email Facilities Lead + Tenant Advisory Draft"
+    }
+  ]
+}

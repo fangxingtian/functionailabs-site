@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FunctionAI Labs — We don’t just teach AI. We help you put it to work.</title>
+  <meta name="description" content="FunctionAI Labs provides personalised 1-on-1 AI training, custom AI workflow automation, GTD productivity systems, and bespoke business management solutions for personal productivity, business automation, and daily life." />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-card: #111827;
+      --bg-card-hover: #161f33;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(99, 102, 241, 0.42);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #6366f1;
+      --accent-light: #a5b4fc;
+      --accent-glow: rgba(99, 102, 241, 0.22);
+      --teal: #2dd4bf;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(circle at 15% 6%, rgba(99, 102, 241, 0.16), transparent 38%),
+        radial-gradient(circle at 85% 16%, rgba(45, 212, 191, 0.09), transparent 34%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 15, 25, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.35));
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-logo {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      opacity: 0.85;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid var(--border-accent);
+      color: var(--text) !important;
+      font-weight: 500;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: rgba(99, 102, 241, 0.28);
+      transform: translateY(-1px);
+    }
+
+    /* Hero — pure seamless editorial blend */
+    .hero {
+      position: relative;
+      padding: 84px 0 88px;
+      text-align: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('images/hero-bg.jpg') center center / cover no-repeat;
+      opacity: 0.28;
+      -webkit-mask-image:
+        radial-gradient(ellipse 92% 85% at 50% 45%, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.95) 58%, transparent 100%),
+        linear-gradient(180deg, transparent 0%, black 16%, black 68%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(ellipse 92% 85% at 50% 45%, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.95) 58%, transparent 100%),
+        linear-gradient(180deg, transparent 0%, black 16%, black 68%, transparent 100%);
+      mask-composite: intersect;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 820px;
+      margin: 0 auto 36px;
+      text-align: left;
+    }
+
+    .hero-pillar {
+      display: block;
+      background: rgba(17, 24, 39, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 20px 22px;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .hero-pillar:hover {
+      transform: translateY(-2px);
+      border-color: rgba(165, 180, 252, 0.34);
+      background: rgba(17, 24, 39, 0.78);
+    }
+
+    .pillar-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .pillar-badge.teal {
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.24);
+    }
+
+    .pillar-badge.indigo {
+      background: rgba(129, 140, 248, 0.12);
+      border: 1px solid rgba(129, 140, 248, 0.24);
+    }
+
+    .pillar-badge.violet {
+      background: rgba(192, 132, 252, 0.12);
+      border: 1px solid rgba(192, 132, 252, 0.24);
+    }
+
+    .pillar-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .hero-pillar h2 {
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 3px;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-pillar span {
+      display: block;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 720px) {
+      .hero-pillars {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--accent-light);
+      margin-bottom: 26px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 5vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      max-width: 860px;
+      margin: 0 auto 32px;
+      background: linear-gradient(180deg, #ffffff 30%, #c7d2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-tagline {
+      max-width: 760px;
+      margin: 0 auto 36px !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tagline-line {
+      font-size: clamp(1.18rem, 2.3vw, 1.48rem);
+      font-weight: 400;
+      color: #94a3b8;
+      letter-spacing: -0.01em;
+      line-height: 1.42;
+    }
+
+    .tagline-key {
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .hero p {
+      font-size: clamp(1.04rem, 2vw, 1.18rem);
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.96rem;
+      box-shadow: 0 8px 28px rgba(99, 102, 241, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(99, 102, 241, 0.48);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.96rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Sections */
+    section {
+      padding: 76px 0;
+      scroll-margin-top: 72px;
+    }
+
+    main > section + section {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 52px;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .section-header p {
+      color: #94a3b8;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    /* 3-Pillar Visual Showcase */
+    .showcase-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .showcase-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 36px;
+      align-items: center;
+      background: rgba(17, 24, 39, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      padding: 28px;
+      scroll-margin-top: 84px;
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .showcase-row:hover {
+      border-color: rgba(165, 180, 252, 0.3);
+      background: rgba(17, 24, 39, 0.8);
+      transform: translateY(-2px);
+    }
+
+    .showcase-row.reverse .showcase-media {
+      order: 2;
+    }
+
+    .showcase-media {
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      aspect-ratio: 16 / 9;
+      background: #0d1322;
+    }
+
+    .showcase-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .showcase-row:hover .showcase-media img {
+      transform: scale(1.03);
+    }
+
+    .showcase-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .showcase-tag.indigo { color: #818cf8; }
+    .showcase-tag.violet { color: #c084fc; }
+
+    .showcase-content h3 {
+      font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .showcase-content p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.91rem;
+      color: #e2e8f0;
+    }
+
+    .feature-check {
+      color: var(--teal);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(17, 24, 39, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 26px;
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(165, 180, 252, 0.32);
+      background: rgba(17, 24, 39, 0.82);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+    }
+
+    .step-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.14rem;
+      font-weight: 650;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .principle-banner {
+      margin-top: 24px;
+      padding: 26px 30px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.08), rgba(99, 102, 241, 0.1));
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .principle-banner .pillar-badge {
+      margin-bottom: 0;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .principle-banner .step-num {
+      margin-bottom: 6px;
+    }
+
+    .principle-banner h3 {
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .principle-banner p {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .story-card {
+      background: rgba(17, 24, 39, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .story-card:hover {
+      border-color: rgba(165, 180, 252, 0.32);
+      background: rgba(17, 24, 39, 0.8);
+      transform: translateY(-2px);
+    }
+
+    .story-card h3 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .story-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .quote-card {
+      background: linear-gradient(155deg, rgba(99, 102, 241, 0.11), rgba(17, 24, 39, 0.94));
+      border: 1px solid var(--border-accent);
+    }
+
+    .quote-mark {
+      font-size: 2.6rem;
+      line-height: 1;
+      color: var(--teal);
+      font-family: Georgia, serif;
+      margin-bottom: 10px;
+    }
+
+    .quote-text {
+      color: var(--text) !important;
+      font-size: 1.02rem !important;
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 16px !important;
+    }
+
+    .quote-text:last-of-type {
+      margin-bottom: 24px !important;
+    }
+
+    .stories-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .story-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .story-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--accent-light);
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(165, 180, 252, 0.24);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .story-link:hover {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: rgba(165, 180, 252, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .story-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .quote-author {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .quote-role {
+      display: block;
+      font-weight: 400;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Contact Box & Form */
+    #contact {
+      scroll-margin-top: 84px;
+    }
+
+    .contact-box {
+      background: linear-gradient(155deg, rgba(99, 102, 241, 0.1), rgba(17, 24, 39, 0.88));
+      border: 1px solid rgba(165, 180, 252, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.35);
+      border-radius: 22px;
+      padding: 48px 36px;
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-box > p {
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto 32px;
+      font-size: 0.98rem;
+    }
+
+    .contact-form {
+      text-align: left;
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(11, 15, 25, 0.78);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #6b7280;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent-light);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 112px;
+    }
+
+    .form-submit {
+      margin-top: 4px;
+      width: 100%;
+      border: none;
+      cursor: pointer;
+    }
+
+    .form-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-status {
+      display: none;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .form-status.success {
+      display: block;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #5eead4;
+    }
+
+    .form-status.error {
+      display: block;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+    }
+
+    .contact-meta {
+      margin-top: 22px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .contact-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 600px;
+      margin: 26px auto 18px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .contact-divider::before,
+    .contact-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      max-width: 600px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 0.93rem;
+      white-space: nowrap;
+      color: #f1f5f9;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-1px);
+      background: rgba(34, 197, 94, 0.15);
+      border-color: rgba(74, 222, 128, 0.5);
+    }
+
+    .btn-whatsapp svg {
+      width: 19px;
+      height: 19px;
+      fill: #4ade80;
+      flex-shrink: 0;
+    }
+
+    .contact-meta a {
+      color: var(--accent-light);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .checkbox-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(11, 15, 25, 0.78);
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text);
+      transition: border-color 0.2s ease, background 0.2s ease;
+      user-select: none;
+    }
+
+    .checkbox-card:hover {
+      border-color: rgba(165, 180, 252, 0.45);
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    .checkbox-card input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      min-width: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .checkbox-card:has(input:checked) {
+      border-color: var(--accent-light);
+      background: rgba(99, 102, 241, 0.16);
+    }
+
+    .label-hint {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 0.8rem;
+      margin-left: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .form-row,
+      .checkbox-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-box {
+        padding: 36px 20px;
+      }
+    }
+
+    /* Subtle Specialized Vertical Card */
+    .vertical-section {
+      padding: 48px 0;
+    }
+
+    .vertical-card {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.06), rgba(17, 24, 39, 0.82));
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .vertical-card:hover {
+      border-color: rgba(45, 212, 191, 0.42);
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.09), rgba(17, 24, 39, 0.9));
+      transform: translateY(-2px);
+    }
+
+    .vertical-card-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      max-width: 720px;
+    }
+
+    .vertical-card-main .pillar-badge {
+      margin-bottom: 0;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .vertical-card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .vertical-card p {
+      color: #94a3b8;
+      font-size: 0.94rem;
+      line-height: 1.62;
+    }
+
+    .vertical-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      color: #5eead4;
+      font-weight: 600;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .vertical-cta:hover {
+      background: rgba(45, 212, 191, 0.18);
+      border-color: rgba(45, 212, 191, 0.55);
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      margin-top: 40px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .showcase-row,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .showcase-row.reverse .showcase-media {
+        order: 0;
+      }
+      .nav-links a:not(.nav-cta):not(.nav-keep) {
+        display: none;
+      }
+      .hero {
+        padding: 72px 0 48px;
+      }
+      .vertical-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px 22px;
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        min-height: calc(100svh - 68px);
+        padding: 22px 0 28px;
+        display: flex;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(1.75rem, 7.2vw, 2.15rem);
+        margin-bottom: 18px;
+        line-height: 1.16;
+      }
+      .hero-pillars {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        max-width: 400px;
+        margin-bottom: 20px;
+      }
+      .hero-pillar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 16px;
+        border-radius: 14px;
+      }
+      .hero-pillar .pillar-badge {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+      .hero-pillar h2 {
+        font-size: 0.98rem;
+        margin-bottom: 2px;
+      }
+      .hero-pillar span {
+        font-size: 0.82rem;
+      }
+      .hero-tagline {
+        margin: 0 auto 22px !important;
+        gap: 4px;
+      }
+      .tagline-line {
+        font-size: clamp(0.95rem, 4vw, 1.08rem);
+        line-height: 1.38;
+      }
+      .hero-actions {
+        gap: 10px;
+      }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        padding: 11px 16px;
+        font-size: 0.88rem;
+        flex: 1;
+        max-width: 195px;
+        white-space: nowrap;
+      }
+      #approach {
+        scroll-margin-top: 68px;
+        min-height: calc(100svh - 68px);
+        padding: 14px 0 20px;
+        display: flex;
+        align-items: center;
+      }
+      #approach .section-header {
+        margin-bottom: 14px;
+      }
+      #approach .section-header h2 {
+        font-size: 1.42rem;
+        line-height: 1.18;
+      }
+      #approach .grid-3 {
+        gap: 10px;
+      }
+      #approach .card {
+        padding: 14px 16px;
+        border-radius: 14px;
+      }
+      #approach .step-num {
+        font-size: 0.72rem;
+        margin-bottom: 3px;
+      }
+      #approach .card h3 {
+        font-size: 0.98rem;
+        margin-bottom: 4px;
+      }
+      #approach .card p {
+        font-size: 0.83rem;
+        line-height: 1.45;
+      }
+      .principle-banner {
+        margin-top: 12px;
+        padding: 16px;
+        border-radius: 14px;
+        gap: 12px;
+      }
+      .principle-banner h3 {
+        font-size: 0.98rem;
+        margin-bottom: 4px;
+      }
+      .principle-banner p {
+        font-size: 0.83rem;
+        line-height: 1.48;
+      }
+      section {
+        padding: 48px 0;
+      }
+      .section-header {
+        margin-bottom: 28px;
+      }
+      .showcase-row {
+        padding: 18px;
+        gap: 18px;
+        border-radius: 16px;
+      }
+      .card,
+      .story-card {
+        padding: 20px;
+      }
+      .footer-inner {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="images/logo-light.png" alt="FunctionAI Labs Logo" class="brand-logo" />
+        <span>FunctionAI Labs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#solutions">Solutions</a>
+        <a href="#services">Services</a>
+        <a href="#stories">Stories</a>
+        <a href="/functionmet/" class="nav-keep">FunctionMet</a>
+        <a href="#contact" class="nav-cta">Get in Touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>We bring AI naturally into your</h1>
+
+        <div class="hero-pillars">
+          <a href="#pillar-life" class="hero-pillar">
+            <div class="pillar-badge teal">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5"></path>
+                <path d="M5 9.5V20h14V9.5"></path>
+              </svg>
+            </div>
+            <div class="pillar-text">
+              <h2>Everyday Life</h2>
+              <span>Home &amp; family routines</span>
+            </div>
+          </a>
+
+          <a href="#pillar-work" class="hero-pillar">
+            <div class="pillar-badge indigo">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="#818cf8" aria-hidden="true">
+                <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"></path>
+              </svg>
+            </div>
+            <div class="pillar-text">
+              <h2>Personal Work</h2>
+              <span>1-on-1 AI coaching</span>
+            </div>
+          </a>
+
+          <a href="#pillar-business" class="hero-pillar">
+            <div class="pillar-badge violet">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="6" r="2.5" fill="#c084fc"></circle>
+                <circle cx="6" cy="18" r="2.5" fill="#c084fc"></circle>
+                <circle cx="18" cy="18" r="2.5" fill="#c084fc"></circle>
+                <path d="M10.8 8.2 7.2 15.8M13.2 8.2l3.6 7.6"></path>
+              </svg>
+            </div>
+            <div class="pillar-text">
+              <h2>Business AI</h2>
+              <span>Custom workflows</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="hero-tagline">
+          <span class="tagline-line">Discovering what you <strong class="tagline-key">never imagined,</strong></span>
+          <span class="tagline-line">Achieving what once seemed <strong class="tagline-key">impossible.</strong></span>
+        </div>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Start a Conversation</a>
+          <a href="#solutions" class="btn-secondary">See AI in Action</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="solutions">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">AI Across Every Stage</div>
+          <h2>From Everyday Life to Personal Work and Business Scale.</h2>
+          <p>Starting from a clean information capture and GTD system, we help you put AI to work progressively—from home routines to individual efficiency and full business automation.</p>
+        </div>
+
+        <div class="showcase-stack">
+          <!-- Pillar 1: Everyday Life & Family -->
+          <div id="pillar-life" class="showcase-row">
+            <div class="showcase-media">
+              <img src="images/daily-use.jpg" alt="FunctionAI Labs AI Helper simplifying everyday life with family schedules, meal plans, shopping lists, and household tasks" />
+            </div>
+            <div class="showcase-content">
+              <span class="showcase-tag">01 · Everyday Life &amp; Family</span>
+              <h3>Calm, Organised Daily Living with AI</h3>
+              <p>
+                Start where AI makes an immediate difference at home. We help individuals and families set up simple, approachable AI helpers that keep weekly schedules and household routines running smoothly.
+              </p>
+              <ul class="feature-list">
+                <li><span class="feature-check">✓</span> Weekly family schedules, school &amp; activity tracking</li>
+                <li><span class="feature-check">✓</span> Effortless meal planning &amp; smart shopping lists</li>
+                <li><span class="feature-check">✓</span> Clear household checklists &amp; weekly reviews</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Pillar 2: Personal Work & Productivity -->
+          <div id="pillar-work" class="showcase-row reverse">
+            <div class="showcase-media">
+              <img src="images/personal-productivity.jpg" alt="FunctionAI Labs Personal Productivity AI Assistant organising inbox, updating financial models, and preparing summaries" />
+            </div>
+            <div class="showcase-content">
+              <span class="showcase-tag indigo">02 · Personal Work &amp; Productivity</span>
+              <h3>Your Dedicated AI Assistant for Focused Work</h3>
+              <p>
+                Eliminate inbox overwhelm and scattered notes. We build your personal information capture hub and GTD productivity system so AI handles routine admin while you focus on high-value work.
+              </p>
+              <ul class="feature-list">
+                <li><span class="feature-check">✓</span> Automated inbox triage, sorting &amp; reply drafting</li>
+                <li><span class="feature-check">✓</span> Fast report summaries &amp; data synchronisation</li>
+                <li><span class="feature-check">✓</span> Bespoke personal AI workspace &amp; GTD task hub</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Pillar 3: Business & Team Automation -->
+          <div id="pillar-business" class="showcase-row">
+            <div class="showcase-media">
+              <img src="images/business-automation.jpg" alt="FunctionAI Labs Team Operations Dashboard and AI Project Manager for Business and Team Automation" />
+            </div>
+            <div class="showcase-content">
+              <span class="showcase-tag violet">03 · Business &amp; Team Automation</span>
+              <h3>Bespoke AI Workflows &amp; Operations Systems</h3>
+              <p>
+                Designed for founders, entrepreneurs, and growing teams. We connect client management, project tracking, and social media operations into one automated business management system.
+              </p>
+              <ul class="feature-list">
+                <li><span class="feature-check">✓</span> Client enquiry tracking &amp; CRM workflow automation</li>
+                <li><span class="feature-check">✓</span> AI project dashboards, next actions &amp; risk alerts</li>
+                <li><span class="feature-check">✓</span> Streamlined social media &amp; content operations</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Our Services</div>
+          <h2>Personalised Training Meets Hands-On Customisation</h2>
+          <p>We don’t hand you generic slide decks—we build your workflows with you and train you to own them.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="pillar-badge teal">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <h3>1-on-1 AI Training</h3>
+            <p>
+              Tailored coaching for individuals, founders, and teams to confidently apply AI to real emails, documents, research, and daily decisions.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="pillar-badge indigo">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3>Custom Workflow Design</h3>
+            <p>
+              Private automations across email handling, client management, social media operations, and recurring admin—built around your existing tools.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="pillar-badge violet">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <h3>GTD &amp; AI Workspace Setup</h3>
+            <p>
+              A structured information capture and Getting Things Done (GTD) foundation paired with a bespoke AI workspace so nothing slips through the cracks.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">How We Work</div>
+          <h2>Three Steps to Putting AI to Work</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">STEP 01</div>
+            <h3>Chat &amp; Discover</h3>
+            <p>We start with a relaxed conversation about your daily routines, work, or business to understand your pain points and spot where AI can help most.</p>
+          </div>
+
+          <div class="card">
+            <div class="step-num">STEP 02</div>
+            <h3>Build Hand-in-Hand</h3>
+            <p>We develop your bespoke AI system side by side with you around your real tools—so you learn how to build it, understand it deeply, and never feel stuck with a black box.</p>
+          </div>
+
+          <div class="card">
+            <div class="step-num">STEP 03</div>
+            <h3>Own, Adapt &amp; Grow</h3>
+            <p>Because you built it with us, you can confidently run and modify your system yourself whenever your needs change—with ongoing support whenever you’re ready to take it further.</p>
+          </div>
+        </div>
+
+        <div class="principle-banner">
+          <div class="pillar-badge teal">
+            <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="step-num">OUR GUIDING PRINCIPLE</div>
+            <h3>Start Free. Pay Only When It’s Truly Worth It.</h3>
+            <p>With an unlimited budget, AI can do almost anything—but real value doesn’t require expensive subscriptions. We always start your solution at zero software cost using free tools, and only recommend paid options when they are genuinely necessary.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stories">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Real Stories</div>
+          <h2>From Unsure About AI to Using It with Confidence</h2>
+          <p>Real people, patient 1-on-1 guidance, and practical workflows that stick.</p>
+        </div>
+
+        <div class="stories-stack">
+          <div class="grid-2">
+            <div class="story-card">
+              <div>
+                <span class="showcase-tag violet">Case Study · Mia Travel</span>
+                <h3>From Complete Beginner to Automated Daily Social Media in 3 Hours</h3>
+                <p>
+                  Starting with no prior AI experience—and feeling intimidated by the technology—Tonya worked 1-on-1 to build a live AI-powered content workflow in just three hours for her travel business.
+                </p>
+                <ul class="feature-list">
+                  <li><span class="feature-check">✓</span> Built from scratch in a single 3-hour hands-on session</li>
+                  <li><span class="feature-check">✓</span> Automated promotional content creation for her business</li>
+                  <li><span class="feature-check">✓</span> Daily publishing across Facebook and Instagram pages</li>
+                  <li><span class="feature-check">✓</span> Practical, repeatable workflow run with confidence</li>
+                </ul>
+              </div>
+              <div class="story-links">
+                <a href="https://www.miatravel.co.uk" target="_blank" rel="noopener noreferrer" class="story-link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                  <span>miatravel.co.uk</span>
+                </a>
+                <a href="https://www.facebook.com/share/19a9gvRika/" target="_blank" rel="noopener noreferrer" class="story-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/>
+                  </svg>
+                  <span>Facebook Page</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="story-card quote-card">
+              <div>
+                <span class="showcase-tag">Client Review</span>
+                <div class="quote-mark">“</div>
+                <p class="quote-text">
+                  Fangxing has opened the door to a whole new world of AI for me. I went from being a complete beginner, feeling intimidated by this unfamiliar technology, to setting up an AI-powered system in just three hours that automatically creates promotional content for my business and publishes daily posts on our Facebook and Instagram pages.
+                </p>
+                <p class="quote-text">
+                  What impressed me most was how Fangxing made something that seemed so complicated feel accessible, practical and achievable. Her guidance has not only saved me valuable time but also given me the confidence to explore the endless possibilities of AI in both my business and everyday life.
+                </p>
+                <p class="quote-text">
+                  Highly recommended to anyone who wants to embrace AI but doesn’t know where to start!
+                </p>
+              </div>
+              <div class="quote-author">
+                Tonya
+                <span class="quote-role">Mia Travel · United Kingdom</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="story-card">
+              <div>
+                <span class="showcase-tag">Case Study · Local Pastor Couple</span>
+                <h3>From Hesitant About AI to Confident Teaching Workflows</h3>
+                <p>
+                  Starting with zero AI experience—and initial hesitation around using it—this local couple now works confidently with a guided AI workflow (powered by Codex) to prepare Bible study sessions responsibly and creatively.
+                </p>
+                <ul class="feature-list">
+                  <li><span class="feature-check">✓</span> Automated presentation structure &amp; brainstorming</li>
+                  <li><span class="feature-check">✓</span> Image search &amp; custom visual generation</li>
+                  <li><span class="feature-check">✓</span> Reference &amp; source reliability checks</li>
+                  <li><span class="feature-check">✓</span> Tailored lessons for learners at different stages</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="story-card quote-card">
+              <div>
+                <span class="showcase-tag">Client Reflection</span>
+                <div class="quote-mark">“</div>
+                <p class="quote-text">
+                  You understand our level and explain things in such a gentle way—we never feel embarrassed. You are so patient and pleasant all through the lesson… You even suggested I try asking a question in Japanese, and it was such a delightful moment! This time, we felt truly familiar with AI—we weren’t afraid anymore.
+                </p>
+              </div>
+              <div class="quote-author">
+                P. &amp; C.
+                <span class="quote-role">1-on-1 AI Coaching Clients · United Kingdom</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="labs" class="vertical-section">
+      <div class="container">
+        <div class="vertical-card">
+          <div class="vertical-card-main">
+            <div class="pillar-badge teal">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="step-num" style="margin-bottom: 5px;">SPECIALIZED STUDIO · FUNCTIONAI LABS</div>
+              <h3>FunctionMet — Weather &amp; Risk Workflows</h3>
+              <p>
+                Operating in weather-sensitive industries like logistics, construction, or property? Explore FunctionMet, our specialized studio turning meteorological and hazard signals into automated operational decisions.
+              </p>
+            </div>
+          </div>
+          <a href="/functionmet" class="vertical-cta">Explore FunctionMet →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2>Hi, I’m Fangxing, founder of FunctionAI Labs—a real person, not a chatbot!</h2>
+          <p>
+            I genuinely enjoy untangling daily workflows with AI. Tell me what brings you here, and I’ll reply personally.
+          </p>
+
+          <form id="enquiry-form" class="contact-form" action="https://formsubmit.co/ajax/info@functionailabs.com" method="POST">
+            <input type="hidden" name="_subject" value="New Website Message — FunctionAI Labs" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">What should we call you? *</label>
+                <input id="name" name="name" type="text" placeholder="Your name or nickname" required />
+              </div>
+              <div class="form-group">
+                <label for="contact-info">Best way to reach you? *</label>
+                <input id="contact-info" name="contact" type="text" placeholder="Email, phone, or WhatsApp" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>What would you like to explore?<span class="label-hint">(pick as many as you like)</span></label>
+              <div class="checkbox-grid">
+                <label class="checkbox-card">
+                  <input type="checkbox" name="topic_option" value="Everyday Life & Family AI" />
+                  <span>Everyday Life &amp; Family AI</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" name="topic_option" value="Personal Work & 1-on-1 AI Coaching" />
+                  <span>Personal Work &amp; 1-on-1 AI Coaching</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" name="topic_option" value="Business & Team Automation" />
+                  <span>Business &amp; Team Automation</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" name="topic_option" value="Not sure yet — just want to chat with a real person about AI" />
+                  <span>Not sure yet — just want to chat with a real person about AI</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">And also…<span class="label-hint">(optional — share more details or anything not listed above)</span></label>
+              <textarea id="message" name="message" placeholder="Tell us a bit more about what you selected above, or anything else on your mind..."></textarea>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn-primary form-submit">Send a Note</button>
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="contact-divider"><span>want a faster reply?</span></div>
+
+          <div>
+            <a
+              href="https://wa.me/447731528121?text=Hi%20Fangxing%2C%20I%20found%20FunctionAI%20Labs%20on%20your%20website%20and%20would%20love%20to%20chat%20about%20AI!"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-whatsapp"
+            >
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.68-1.75a12.74 12.74 0 0 0 6.23 1.63h.01c7.06 0 12.79-5.73 12.79-12.8 0-3.42-1.33-6.63-3.75-9.05A12.7 12.7 0 0 0 16.01 3.2zm0 23.43h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.58 10.58 0 0 1-1.63-5.66c0-5.87 4.78-10.64 10.65-10.64 2.84 0 5.51 1.11 7.52 3.12a10.57 10.57 0 0 1 3.11 7.53c0 5.87-4.78 10.64-10.69 10.64zm5.84-7.97c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+              </svg>
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="contact-meta">
+            Or email <a href="mailto:info@functionailabs.com">info@functionailabs.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-brand">
+        <img src="images/logo-light.png" alt="FunctionAI Labs" class="footer-logo" />
+        <span>© 2026 FunctionAI Labs. We don’t just teach AI. We help you put it to work.</span>
+      </span>
+      <div class="footer-links">
+        <a href="#solutions">Solutions</a>
+        <a href="#services">Services</a>
+        <a href="/functionmet/" class="nav-keep">FunctionMet</a>
+        <span>functionailabs.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('enquiry-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const statusBox = document.getElementById('form-status');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusBox.className = 'form-status';
+      statusBox.textContent = '';
+
+      try {
+        const formData = new FormData(form);
+        const selectedTopics = formData.getAll('topic_option');
+        formData.delete('topic_option');
+        formData.set('topics', selectedTopics.length ? selectedTopics.join(', ') : 'Not specified');
+
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: formData
+        });
+        if (res.ok) {
+          statusBox.className = 'form-status success';
+          statusBox.textContent = '✓ Got it! Thanks for reaching out—we’ll get back to you soon.';
+          form.reset();
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch (err) {
+        statusBox.className = 'form-status error';
+        statusBox.textContent = 'Oops, something went wrong—feel free to email us directly at info@functionailabs.com.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send a Note';
+      }
+    });
+  </script>
+</body>
+</html>

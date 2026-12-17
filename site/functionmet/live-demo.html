@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FunctionMet Live UK Flood &amp; Rain Decision Board | FunctionAI</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --navy: #0f172a;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-bd: #bbf7d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 56px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px; font-size: 13px; color: var(--muted);
+    }
+    .brand { font-weight: 700; color: var(--ink); font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; display: inline-block; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      text-decoration: none; font-weight: 600; font-size: 13px;
+    }
+    .back-btn:hover { background: var(--bg); border-color: #cbd5e1; }
+    .cta-btn {
+      display: inline-block; padding: 8px 14px; border-radius: 8px;
+      background: var(--navy); color: #fff; text-decoration: none; font-weight: 600; font-size: 13px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc; border-radius: 16px; padding: 26px 24px; margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .hero h1 { margin: 4px 0 6px; font-size: 24px; line-height: 1.25; }
+    .hero p { margin: 0; color: #cbd5e1; font-size: 14px; max-width: 640px; }
+    .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #93c5fd; font-weight: 700; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+      border-radius: 999px; font-size: 13px; font-weight: 700; border: 1px solid transparent;
+    }
+    .pill-GREEN { background: var(--green-bg); color: var(--green); border-color: var(--green-bd); }
+    .pill-AMBER { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-bd); }
+    .pill-RED { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .hz-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+    .hz-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mini-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; font-size: 11px; }
+    .mini-pill { padding: 2px 8px; border-radius: 999px; font-weight: 600; border: 1px solid transparent; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); font-weight: 700; }
+    .kpi-val { font-size: 22px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .section-title {
+      font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--subtle);
+      font-weight: 700; margin: 26px 0 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .site-row {
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+      margin-bottom: 10px; background: #fff;
+    }
+    .site-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .site-name { font-weight: 700; font-size: 15px; }
+    .site-meta { font-size: 12px; color: var(--subtle); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .controls {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px;
+    }
+    .slider-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
+    .compare-box {
+      border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #fff;
+    }
+    .compare-box.highlight { border-color: var(--blue); background: var(--blue-soft); }
+    .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .metric-mini { background: rgba(255,255,255,0.85); border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; }
+    .metric-mini .v { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .metric-mini .l { font-size: 11px; color: var(--subtle); }
+    .callout {
+      border-radius: 12px; padding: 14px 16px; background: var(--green-bg);
+      border: 1px solid var(--green-bd); color: #14532d; font-size: 14px; margin-bottom: 16px;
+    }
+    .footer-note {
+      margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--subtle);
+    }
+    svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+        <a class="back-btn" href="/functionmet/">← Back to FunctionMet</a>
+        <a class="brand" href="/functionmet/" style="text-decoration:none;"><span class="dot"></span> FunctionMet by FunctionAI · Live UK Demo</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <span id="updated-stamp" class="mono">Loading live status…</span>
+        <a class="cta-btn" href="/functionmet/#contact">Book 15-Min Discovery Chat</a>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Updated Daily at 05:30 UTC · Oxfordshire / River Ock (NRFA 39081)</div>
+        <h1>UK Multi-Hazard Operations Decision Board</h1>
+        <p>Live UK forecasts + Environment Agency river levels scored across <strong>Flood &amp; Rain (GR4H, KGE 0.954)</strong>, <strong>Wind Gusts (crane/height limits)</strong>, and <strong>Frost &amp; Ice (gritting/routes)</strong>.</p>
+      </div>
+      <div id="overall-pill" class="pill pill-GREEN">STATUS: LOADING</div>
+    </section>
+
+    <!-- 3-Hazard Overview Strip (Stage 3) -->
+    <section class="grid-3">
+      <div class="hz-card">
+        <div class="hz-head">
+          <div class="kpi-label">1 · Flood &amp; Rain (GR4H)</div>
+          <span id="hz-flood-pill" class="pill pill-GREEN" style="padding:2px 9px;font-size:11px;">—</span>
+        </div>
+        <div id="hz-flood-val" class="kpi-val">—</div>
+        <div id="hz-flood-sub" class="kpi-sub">K4 band &amp; soil storage</div>
+      </div>
+      <div class="hz-card">
+        <div class="hz-head">
+          <div class="kpi-label">2 · Wind Gust (10m)</div>
+          <span id="hz-wind-pill" class="pill pill-GREEN" style="padding:2px 9px;font-size:11px;">—</span>
+        </div>
+        <div id="hz-wind-val" class="kpi-val">—</div>
+        <div id="hz-wind-sub" class="kpi-sub">Crane / working-at-height limits</div>
+      </div>
+      <div class="hz-card">
+        <div class="hz-head">
+          <div class="kpi-label">3 · Frost &amp; Ice (2m Temp)</div>
+          <span id="hz-frost-pill" class="pill pill-GREEN" style="padding:2px 9px;font-size:11px;">—</span>
+        </div>
+        <div id="hz-frost-val" class="kpi-val">—</div>
+        <div id="hz-frost-sub" class="kpi-sub">Overnight gritting &amp; road ice</div>
+      </div>
+    </section>
+
+    <!-- Live KPI Strip -->
+    <section class="grid-4">
+      <div class="card">
+        <div class="kpi-label">GR4H Peak Runoff (72h)</div>
+        <div id="kpi-peak" class="kpi-val">—</div>
+        <div id="kpi-band" class="kpi-sub">K4 ±20% / ±3h band</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Antecedent Soil Storage</div>
+        <div id="kpi-soil" class="kpi-val">—</div>
+        <div id="kpi-warmup" class="kpi-sub">Rolling warm-up</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">UK EA Live Gauge (Abingdon)</div>
+        <div id="kpi-ea" class="kpi-val">—</div>
+        <div id="kpi-ea-warn" class="kpi-sub">Active warnings check</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Forecast Rainfall (Max 24h)</div>
+        <div id="kpi-rain" class="kpi-val">—</div>
+        <div id="kpi-rain-tot" class="kpi-sub">Total forecast rain</div>
+      </div>
+    </section>
+
+    <!-- Live Hydrograph + Site Matrix -->
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div>
+            <div style="font-weight:700;font-size:15px;">Live Forecast Runoff &amp; K4 Uncertainty Band</div>
+            <div class="site-meta">Shaded band: K4 ±20% rain &amp; ±3h timing perturbations · Dashed line: 5.5 m³/s site Amber threshold</div>
+          </div>
+        </div>
+        <div id="hydrograph-container"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;font-size:15px;margin-bottom:4px;">05:30 AM Site Action Checklists</div>
+        <div class="site-meta" style="margin-bottom:12px;">Threshold-driven rules with Human-in-the-Loop approval before crew/client alerts</div>
+        <div id="site-list"></div>
+      </div>
+    </div>
+
+    <!-- Stage 2: Interactive 6-Year Backtest Simulator -->
+    <div class="section-title">
+      <span>Interactive Simulator · Map Your Site Thresholds (Real 6-Year UK Backtest, 2010–2015)</span>
+      <span id="bt-meta" class="mono">2,153 daily 06:00 UTC cycles · River Ock</span>
+    </div>
+
+    <section class="card">
+      <p style="margin:0 0 14px;font-size:14px;color:var(--muted);">
+        Drag your site's operational high-flow limit and compare what a generic raw-rainfall app fires against FunctionMet's soil-aware GR4H engine across <strong>6 years of real Oxfordshire weather and river observations (2010–2015)</strong>.
+      </p>
+
+      <div class="controls">
+        <div>
+          <div class="slider-label">
+            <span>Site High-Flow Alert Threshold</span>
+            <strong id="flow-thr-label" class="mono">5.5 m³/s</strong>
+          </div>
+          <input id="flow-slider" type="range" min="0" max="10" step="1" value="4" />
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--subtle);">
+            <span>3.5 (Sensitive)</span><span>5.5 (Construction)</span><span>9.0 (Severe)</span>
+          </div>
+        </div>
+        <div>
+          <div class="slider-label">
+            <span>Generic Weather App Raw-Rain Rule</span>
+            <strong id="rain-thr-label" class="mono">20 mm / 24h</strong>
+          </div>
+          <input id="rain-slider" type="range" min="0" max="5" step="1" value="2" />
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--subtle);">
+            <span>15 mm</span><span>20 mm</span><span>30 mm</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="sim-headline" class="callout"></div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="compare-box">
+          <div style="font-weight:700;font-size:14px;">Generic Raw-Rain App</div>
+          <div class="site-meta" id="naive-desc">Triggers on 24h rainfall alone (ignores soil wetness)</div>
+          <div class="metric-grid">
+            <div class="metric-mini"><div id="n-fa" class="v" style="color:var(--red);">—</div><div class="l">False Alarms</div></div>
+            <div class="metric-mini"><div id="n-far" class="v">—</div><div class="l">FAR (Noise)</div></div>
+            <div class="metric-mini"><div id="n-csi" class="v">—</div><div class="l">CSI Skill</div></div>
+          </div>
+          <div id="n-detail" class="mono" style="margin-top:10px;color:var(--subtle);"></div>
+        </div>
+
+        <div class="compare-box highlight">
+          <div style="font-weight:700;font-size:14px;color:#1d4ed8;">FunctionMet GR4H Soil-Aware Engine</div>
+          <div class="site-meta">Tracks rolling catchment moisture + calibrated runoff response</div>
+          <div class="metric-grid">
+            <div class="metric-mini"><div id="g-fa" class="v" style="color:var(--green);">—</div><div class="l">False Alarms</div></div>
+            <div class="metric-mini"><div id="g-far" class="v">—</div><div class="l">FAR (Noise)</div></div>
+            <div class="metric-mini"><div id="g-csi" class="v" style="color:#1d4ed8;">—</div><div class="l">CSI Skill</div></div>
+          </div>
+          <div id="g-detail" class="mono" style="margin-top:10px;color:var(--muted);"></div>
+        </div>
+      </div>
+
+      <!-- Two Real Historical Contrast Stories -->
+      <div class="grid-2" style="margin-bottom:0;">
+        <div style="border:1px solid var(--green-bd);background:var(--green-bg);border-radius:10px;padding:14px 16px;font-size:13px;">
+          <div style="font-weight:700;color:var(--green);margin-bottom:4px;">Real Historical Example 1 · False Alarm Suppressed</div>
+          <div id="ex-dry"></div>
+        </div>
+        <div style="border:1px solid var(--amber-bd);background:var(--amber-bg);border-radius:10px;padding:14px 16px;font-size:13px;">
+          <div style="font-weight:700;color:var(--amber);margin-bottom:4px;">Real Historical Example 2 · Wet-Ground Flood Caught</div>
+          <div id="ex-wet"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <strong>Scientific Provenance &amp; Scope:</strong> Pure-Python GR4H kernel verified to 6-decimal parity (<code>Δ = 0.000000</code>) against frozen K3 <code>R/airGR</code> release on River Ock at Abingdon (NRFA 39081; 2010–2015 independent holdout: <code>KGE 0.953761</code>, <code>NSE 0.912462</code>, <code>RMSE 0.559 m³/s</code>). Backtest uses observed historical rainfall to isolate soil-moisture hydrology skill; live operations layer K4 ±20% rain &amp; ±3h timing bands for forecast uncertainty. Decision support only — does not replace official UK Environment Agency statutory flood warnings.
+    </footer>
+  </div>
+
+  <script>
+    let BACKTEST = null;
+
+    function renderHydrograph(points, amberLine = 5.5) {
+      const el = document.getElementById('hydrograph-container');
+      if (!points || points.length === 0) {
+        el.innerHTML = '<div class="site-meta">No hourly forecast points available.</div>';
+        return;
+      }
+      const W = 520, H = 220, padL = 42, padR = 14, padT = 16, padB = 30;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxQ = Math.max(amberLine * 1.25, ...points.map(p => p.k4_max_m3_s)) * 1.08;
+      const maxR = Math.max(2.0, ...points.map(p => p.rain_mm));
+
+      const x = i => padL + (i / Math.max(1, points.length - 1)) * plotW;
+      const yQ = v => padT + plotH - (v / maxQ) * plotH;
+
+      const upperPts = points.map((p, i) => `${x(i).toFixed(1)},${yQ(p.k4_max_m3_s).toFixed(1)}`).join(' ');
+      const lowerPts = [...points].reverse().map((p, idx) => {
+        const i = points.length - 1 - idx;
+        return `${x(i).toFixed(1)},${yQ(p.k4_min_m3_s).toFixed(1)}`;
+      }).join(' ');
+      const basePts = points.map((p, i) => `${x(i).toFixed(1)},${yQ(p.baseline_m3_s).toFixed(1)}`).join(' ');
+
+      const rainBars = points.map((p, i) => {
+        const bh = (p.rain_mm / maxR) * (plotH * 0.28);
+        return `<rect x="${(x(i) - 2).toFixed(1)}" y="${(padT + plotH - bh).toFixed(1)}" width="4" height="${bh.toFixed(1)}" fill="#93c5fd" opacity="0.55" />`;
+      }).join('');
+
+      const yAmb = yQ(amberLine);
+      const tStart = (points[0].time_utc || '').slice(5, 16).replace('T', ' ');
+      const tMid = (points[Math.floor(points.length / 2)].time_utc || '').slice(5, 16).replace('T', ' ');
+      const tEnd = (points[points.length - 1].time_utc || '').slice(5, 16).replace('T', ' ');
+
+      el.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="GR4H Forecast Hydrograph">
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#cbd5e1" />
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#cbd5e1" />
+          ${rainBars}
+          <line x1="${padL}" y1="${yAmb.toFixed(1)}" x2="${W - padR}" y2="${yAmb.toFixed(1)}" stroke="#d97706" stroke-dasharray="4 4" stroke-width="1.3" />
+          <text x="${W - padR - 4}" y="${(yAmb - 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#b45309">Amber ${amberLine.toFixed(1)} m³/s</text>
+          <polygon points="${upperPts} ${lowerPts}" fill="#2563eb" opacity="0.16" />
+          <polyline points="${basePts}" fill="none" stroke="#2563eb" stroke-width="2.2" />
+          <text x="${padL - 6}" y="${padT + 8}" text-anchor="end" font-size="10" fill="#64748b">${maxQ.toFixed(1)}</text>
+          <text x="${padL - 6}" y="${padT + plotH}" text-anchor="end" font-size="10" fill="#64748b">0</text>
+          <text x="${padL}" y="${H - 8}" text-anchor="start" font-size="10" fill="#64748b">${tStart} UTC</text>
+          <text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748b">${tMid}</text>
+          <text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="10" fill="#64748b">${tEnd}</text>
+        </svg>
+      `;
+    }
+
+    function renderLive(data) {
+      document.getElementById('updated-stamp').textContent = `Updated ${data.fetched_utc} · ${data.feed_source}`;
+      const pill = document.getElementById('overall-pill');
+      pill.textContent = `OVERALL: ${data.overall_status}`;
+      pill.className = `pill pill-${data.overall_status}`;
+
+      document.getElementById('kpi-peak').textContent = `${data.baseline_peak_m3_s.toFixed(2)} m³/s`;
+      document.getElementById('kpi-band').textContent = `K4 band: ${data.k4_min_peak_m3_s.toFixed(2)}–${data.k4_max_peak_m3_s.toFixed(2)} m³/s`;
+      document.getElementById('kpi-soil').textContent = `${Math.round(data.antecedent_soil_fill_pct)}%`;
+      document.getElementById('kpi-warmup').textContent = `${data.warmup_days}-day rolling GR4H warm-up`;
+
+      const ea = data.ea_status || {};
+      document.getElementById('kpi-ea').textContent = ea.latest_level_m != null ? `${ea.latest_level_m.toFixed(2)} m` : 'N/A';
+      const wCount = (ea.active_warnings || []).length;
+      document.getElementById('kpi-ea-warn').textContent = wCount > 0 ? `${wCount} active EA warning(s)` : '0 active warnings (15 km)';
+
+      document.getElementById('kpi-rain').textContent = `${data.forecast_max_24h_rain_mm.toFixed(1)} mm`;
+      document.getElementById('kpi-rain-tot').textContent = `${data.forecast_total_rain_mm.toFixed(1)} mm over ${data.forecast_hours}h`;
+
+      // Populate 3-Hazard Overview Strip
+      const hz = data.hazards || {};
+      if (hz.flood_rain) {
+        const fp = document.getElementById('hz-flood-pill');
+        fp.textContent = hz.flood_rain.status;
+        fp.className = `pill pill-${hz.flood_rain.status}`;
+        document.getElementById('hz-flood-val').textContent = `${hz.flood_rain.peak_m3_s.toFixed(2)} m³/s`;
+        document.getElementById('hz-flood-sub').textContent = `K4 ${hz.flood_rain.k4_min_m3_s.toFixed(2)}–${hz.flood_rain.k4_max_m3_s.toFixed(2)} · Soil ${Math.round(hz.flood_rain.soil_fill_pct)}%`;
+      }
+      if (hz.wind_gust) {
+        const wp = document.getElementById('hz-wind-pill');
+        wp.textContent = hz.wind_gust.status;
+        wp.className = `pill pill-${hz.wind_gust.status}`;
+        document.getElementById('hz-wind-val').textContent = `${hz.wind_gust.peak_mph.toFixed(0)} mph`;
+        document.getElementById('hz-wind-sub').textContent = `${hz.wind_gust.hours_above_amber}h ≥ ${hz.wind_gust.amber_mph} mph · Peak ${(hz.wind_gust.peak_time_utc || '').slice(5, 16).replace('T', ' ')}`;
+      }
+      if (hz.frost_ice) {
+        const frp = document.getElementById('hz-frost-pill');
+        frp.textContent = hz.frost_ice.status;
+        frp.className = `pill pill-${hz.frost_ice.status}`;
+        document.getElementById('hz-frost-val').textContent = `${hz.frost_ice.min_temp_c.toFixed(1)} °C`;
+        document.getElementById('hz-frost-sub').textContent = `${hz.frost_ice.frost_hours_below_0c}h ≤ 0°C · Min ${(hz.frost_ice.min_time_utc || '').slice(5, 16).replace('T', ' ')}`;
+      }
+
+      renderHydrograph(data.hourly_forecast, 5.5);
+
+      document.getElementById('site-list').innerHTML = (data.site_assessments || []).map(s => `
+        <div class="site-row">
+          <div class="site-head">
+            <div>
+              <div class="site-name">${s.site_name}</div>
+              <div class="site-meta">${s.vertical} · ${s.notify_channel}</div>
+            </div>
+            <span class="pill pill-${s.status}" style="padding:3px 10px;font-size:11px;">${s.status} · ${s.confidence}</span>
+          </div>
+          <div class="mini-pills">
+            <span class="mini-pill pill-${s.flood_status || s.status}">Flood: ${s.flood_status || s.status}</span>
+            <span class="mini-pill pill-${s.wind_status || 'GREEN'}">Wind: ${s.wind_status || 'GREEN'} (${s.peak_wind_gust_mph != null ? Math.round(s.peak_wind_gust_mph) + ' mph' : '—'})</span>
+            <span class="mini-pill pill-${s.frost_status || 'GREEN'}">Frost: ${s.frost_status || 'GREEN'} (${s.min_temp_c != null ? s.min_temp_c.toFixed(1) + '°C' : '—'})</span>
+          </div>
+          <div style="font-size:13px;margin-bottom:4px;"><strong>Action:</strong> ${s.recommended_action}</div>
+          <div class="site-meta">${s.rationale}</div>
+        </div>
+      `).join('');
+    }
+
+    function updateSimulator() {
+      if (!BACKTEST) return;
+      const fIdx = Number(document.getElementById('flow-slider').value);
+      const rIdx = Number(document.getElementById('rain-slider').value);
+      const fVal = BACKTEST.flow_thresholds_m3_s[fIdx];
+      const rVal = BACKTEST.rain_thresholds_mm_24h[rIdx];
+      const fKey = fVal.toFixed(1);
+      const rKey = String(rVal);
+
+      document.getElementById('flow-thr-label').textContent = `${fKey} m³/s`;
+      document.getElementById('rain-thr-label').textContent = `${rKey} mm / 24h`;
+
+      const g = BACKTEST.gr4h_by_flow[fKey];
+      const n = BACKTEST.naive_grid[fKey][rKey];
+
+      document.getElementById('n-fa').textContent = n.false_alarms;
+      document.getElementById('n-far').textContent = `${Math.round(n.far * 100)}%`;
+      document.getElementById('n-csi').textContent = n.csi.toFixed(2);
+      document.getElementById('n-detail').textContent = `Hits: ${n.hits} · Misses: ${n.misses} · POD: ${Math.round(n.pod * 100)}% (Obs event days: ${g.obs_event_days})`;
+
+      document.getElementById('g-fa').textContent = g.false_alarms;
+      document.getElementById('g-far').textContent = `${Math.round(g.far * 100)}%`;
+      document.getElementById('g-csi').textContent = g.csi.toFixed(2);
+      document.getElementById('g-detail').textContent = `Hits: ${g.hits} · Misses: ${g.misses} · POD: ${Math.round(g.pod * 100)}% (Obs event days: ${g.obs_event_days})`;
+
+      const hl = document.getElementById('sim-headline');
+      if (n.fa_saved_total > 0) {
+        hl.innerHTML = `At <strong>${fKey} m³/s</strong> vs. a <strong>${rKey} mm/24h</strong> raw-rain app, FunctionMet cuts false alarms by <strong>${n.fa_reduction_pct}%</strong> (${n.false_alarms} → ${g.false_alarms}, saving ~${n.fa_saved_per_year} false alarms/year) while boosting detection (POD) from <strong>${Math.round(n.pod * 100)}% → ${Math.round(g.pod * 100)}%</strong>.`;
+      } else {
+        hl.innerHTML = `At <strong>${fKey} m³/s</strong> vs. a strict <strong>${rKey} mm/24h</strong> rain threshold, raw rain misses <strong>${n.misses} of ${g.obs_event_days}</strong> real high-flow days (POD ${Math.round(n.pod * 100)}%), whereas FunctionMet catches <strong>${g.hits}</strong> (POD <strong>${Math.round(g.pod * 100)}%</strong>, CSI <strong>${g.csi.toFixed(2)}</strong> vs. ${n.csi.toFixed(2)}).`;
+      }
+    }
+
+    function renderExamples(bt) {
+      const dry = bt.real_examples.dry_false_alarm_suppressed;
+      const wet = bt.real_examples.wet_flood_caught_below_rain_threshold;
+      document.getElementById('ex-dry').innerHTML =
+        `<strong>${dry.rain_24h_mm} mm</strong> fell in 24h on <strong>${dry.soil_fill_pct}% dry soil</strong>. Generic rain app fired a false alarm — actual River Ock peaked at just <strong>${dry.obs_peak_m3_s} m³/s</strong> and GR4H stayed calm at <strong>${dry.gr4h_peak_m3_s} m³/s</strong> (GREEN).`;
+      document.getElementById('ex-wet').innerHTML =
+        `Only <strong>${wet.rain_24h_mm} mm</strong> fell in 24h, but on <strong>${wet.soil_fill_pct}% saturated soil</strong>. Generic rain app missed it completely — actual River Ock surged to <strong>${wet.obs_peak_m3_s} m³/s</strong> and GR4H caught it at <strong>${wet.gr4h_peak_m3_s} m³/s</strong> (RED).`;
+    }
+
+    async function boot() {
+      const [liveResp, btResp] = await Promise.all([
+        fetch('/functionmet/data/live_status.json', { cache: 'no-store' }),
+        fetch('/functionmet/data/backtest_summary.json', { cache: 'no-store' }),
+      ]);
+      const liveData = await liveResp.json();
+      BACKTEST = await btResp.json();
+      renderLive(liveData);
+      renderExamples(BACKTEST);
+      updateSimulator();
+    }
+
+    document.getElementById('flow-slider').addEventListener('input', updateSimulator);
+    document.getElementById('rain-slider').addEventListener('input', updateSimulator);
+    boot().catch(err => {
+      document.getElementById('updated-stamp').textContent = `Preview error: ${err.message}`;
+    });
+  </script>
+</body>
+</html>

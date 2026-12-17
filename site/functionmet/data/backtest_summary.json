@@ -1,0 +1,900 @@
+{
+  "catchment": "River Ock at Abingdon (NRFA 39081)",
+  "period": "2010\u20132015 Independent Holdout (6 years)",
+  "evaluated_cycles": 2153,
+  "parity_proof": {
+    "kge": 0.953761,
+    "nse": 0.912462,
+    "rmse_m3_s": 0.559216,
+    "vol_bias_pct": 1.5278,
+    "eligible_hours": 51863,
+    "runtime_17yr_s": 2.47
+  },
+  "flow_thresholds_m3_s": [
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0,
+    9.0
+  ],
+  "rain_thresholds_mm_24h": [
+    15,
+    18,
+    20,
+    22,
+    25,
+    30
+  ],
+  "gr4h_by_flow": {
+    "3.5": {
+      "obs_event_days": 375,
+      "hits": 330,
+      "false_alarms": 27,
+      "misses": 45,
+      "pod": 0.88,
+      "far": 0.076,
+      "csi": 0.821
+    },
+    "4.0": {
+      "obs_event_days": 310,
+      "hits": 248,
+      "false_alarms": 28,
+      "misses": 62,
+      "pod": 0.8,
+      "far": 0.101,
+      "csi": 0.734
+    },
+    "4.5": {
+      "obs_event_days": 257,
+      "hits": 201,
+      "false_alarms": 17,
+      "misses": 56,
+      "pod": 0.782,
+      "far": 0.078,
+      "csi": 0.734
+    },
+    "5.0": {
+      "obs_event_days": 224,
+      "hits": 170,
+      "false_alarms": 7,
+      "misses": 54,
+      "pod": 0.759,
+      "far": 0.04,
+      "csi": 0.736
+    },
+    "5.5": {
+      "obs_event_days": 184,
+      "hits": 140,
+      "false_alarms": 11,
+      "misses": 44,
+      "pod": 0.761,
+      "far": 0.073,
+      "csi": 0.718
+    },
+    "6.0": {
+      "obs_event_days": 148,
+      "hits": 110,
+      "false_alarms": 17,
+      "misses": 38,
+      "pod": 0.743,
+      "far": 0.134,
+      "csi": 0.667
+    },
+    "6.5": {
+      "obs_event_days": 128,
+      "hits": 101,
+      "false_alarms": 14,
+      "misses": 27,
+      "pod": 0.789,
+      "far": 0.122,
+      "csi": 0.711
+    },
+    "7.0": {
+      "obs_event_days": 105,
+      "hits": 85,
+      "false_alarms": 20,
+      "misses": 20,
+      "pod": 0.81,
+      "far": 0.19,
+      "csi": 0.68
+    },
+    "7.5": {
+      "obs_event_days": 69,
+      "hits": 66,
+      "false_alarms": 29,
+      "misses": 3,
+      "pod": 0.957,
+      "far": 0.305,
+      "csi": 0.673
+    },
+    "8.0": {
+      "obs_event_days": 51,
+      "hits": 47,
+      "false_alarms": 38,
+      "misses": 4,
+      "pod": 0.922,
+      "far": 0.447,
+      "csi": 0.528
+    },
+    "9.0": {
+      "obs_event_days": 25,
+      "hits": 25,
+      "false_alarms": 24,
+      "misses": 0,
+      "pod": 1.0,
+      "far": 0.49,
+      "csi": 0.51
+    }
+  },
+  "naive_grid": {
+    "3.5": {
+      "15": {
+        "hits": 57,
+        "false_alarms": 64,
+        "misses": 318,
+        "pod": 0.152,
+        "far": 0.529,
+        "csi": 0.13,
+        "fa_reduction_pct": 57.8,
+        "fa_saved_total": 37,
+        "fa_saved_per_year": 6.2
+      },
+      "18": {
+        "hits": 24,
+        "false_alarms": 34,
+        "misses": 351,
+        "pod": 0.064,
+        "far": 0.586,
+        "csi": 0.059,
+        "fa_reduction_pct": 20.6,
+        "fa_saved_total": 7,
+        "fa_saved_per_year": 1.2
+      },
+      "20": {
+        "hits": 23,
+        "false_alarms": 21,
+        "misses": 352,
+        "pod": 0.061,
+        "far": 0.477,
+        "csi": 0.058,
+        "fa_reduction_pct": -28.6,
+        "fa_saved_total": -6,
+        "fa_saved_per_year": -1.0
+      },
+      "22": {
+        "hits": 20,
+        "false_alarms": 17,
+        "misses": 355,
+        "pod": 0.053,
+        "far": 0.459,
+        "csi": 0.051,
+        "fa_reduction_pct": -58.8,
+        "fa_saved_total": -10,
+        "fa_saved_per_year": -1.7
+      },
+      "25": {
+        "hits": 14,
+        "false_alarms": 13,
+        "misses": 361,
+        "pod": 0.037,
+        "far": 0.481,
+        "csi": 0.036,
+        "fa_reduction_pct": -107.7,
+        "fa_saved_total": -14,
+        "fa_saved_per_year": -2.3
+      },
+      "30": {
+        "hits": 5,
+        "false_alarms": 6,
+        "misses": 370,
+        "pod": 0.013,
+        "far": 0.545,
+        "csi": 0.013,
+        "fa_reduction_pct": -350.0,
+        "fa_saved_total": -21,
+        "fa_saved_per_year": -3.5
+      }
+    },
+    "4.0": {
+      "15": {
+        "hits": 50,
+        "false_alarms": 71,
+        "misses": 260,
+        "pod": 0.161,
+        "far": 0.587,
+        "csi": 0.131,
+        "fa_reduction_pct": 60.6,
+        "fa_saved_total": 43,
+        "fa_saved_per_year": 7.2
+      },
+      "18": {
+        "hits": 20,
+        "false_alarms": 38,
+        "misses": 290,
+        "pod": 0.065,
+        "far": 0.655,
+        "csi": 0.057,
+        "fa_reduction_pct": 26.3,
+        "fa_saved_total": 10,
+        "fa_saved_per_year": 1.7
+      },
+      "20": {
+        "hits": 19,
+        "false_alarms": 25,
+        "misses": 291,
+        "pod": 0.061,
+        "far": 0.568,
+        "csi": 0.057,
+        "fa_reduction_pct": -12.0,
+        "fa_saved_total": -3,
+        "fa_saved_per_year": -0.5
+      },
+      "22": {
+        "hits": 16,
+        "false_alarms": 21,
+        "misses": 294,
+        "pod": 0.052,
+        "far": 0.568,
+        "csi": 0.048,
+        "fa_reduction_pct": -33.3,
+        "fa_saved_total": -7,
+        "fa_saved_per_year": -1.2
+      },
+      "25": {
+        "hits": 10,
+        "false_alarms": 17,
+        "misses": 300,
+        "pod": 0.032,
+        "far": 0.63,
+        "csi": 0.031,
+        "fa_reduction_pct": -64.7,
+        "fa_saved_total": -11,
+        "fa_saved_per_year": -1.8
+      },
+      "30": {
+        "hits": 3,
+        "false_alarms": 8,
+        "misses": 307,
+        "pod": 0.01,
+        "far": 0.727,
+        "csi": 0.009,
+        "fa_reduction_pct": -250.0,
+        "fa_saved_total": -20,
+        "fa_saved_per_year": -3.3
+      }
+    },
+    "4.5": {
+      "15": {
+        "hits": 49,
+        "false_alarms": 72,
+        "misses": 208,
+        "pod": 0.191,
+        "far": 0.595,
+        "csi": 0.149,
+        "fa_reduction_pct": 76.4,
+        "fa_saved_total": 55,
+        "fa_saved_per_year": 9.2
+      },
+      "18": {
+        "hits": 20,
+        "false_alarms": 38,
+        "misses": 237,
+        "pod": 0.078,
+        "far": 0.655,
+        "csi": 0.068,
+        "fa_reduction_pct": 55.3,
+        "fa_saved_total": 21,
+        "fa_saved_per_year": 3.5
+      },
+      "20": {
+        "hits": 19,
+        "false_alarms": 25,
+        "misses": 238,
+        "pod": 0.074,
+        "far": 0.568,
+        "csi": 0.067,
+        "fa_reduction_pct": 32.0,
+        "fa_saved_total": 8,
+        "fa_saved_per_year": 1.3
+      },
+      "22": {
+        "hits": 16,
+        "false_alarms": 21,
+        "misses": 241,
+        "pod": 0.062,
+        "far": 0.568,
+        "csi": 0.058,
+        "fa_reduction_pct": 19.0,
+        "fa_saved_total": 4,
+        "fa_saved_per_year": 0.7
+      },
+      "25": {
+        "hits": 10,
+        "false_alarms": 17,
+        "misses": 247,
+        "pod": 0.039,
+        "far": 0.63,
+        "csi": 0.036,
+        "fa_reduction_pct": 0.0,
+        "fa_saved_total": 0,
+        "fa_saved_per_year": 0.0
+      },
+      "30": {
+        "hits": 3,
+        "false_alarms": 8,
+        "misses": 254,
+        "pod": 0.012,
+        "far": 0.727,
+        "csi": 0.011,
+        "fa_reduction_pct": -112.5,
+        "fa_saved_total": -9,
+        "fa_saved_per_year": -1.5
+      }
+    },
+    "5.0": {
+      "15": {
+        "hits": 42,
+        "false_alarms": 79,
+        "misses": 182,
+        "pod": 0.188,
+        "far": 0.653,
+        "csi": 0.139,
+        "fa_reduction_pct": 91.1,
+        "fa_saved_total": 72,
+        "fa_saved_per_year": 12.0
+      },
+      "18": {
+        "hits": 18,
+        "false_alarms": 40,
+        "misses": 206,
+        "pod": 0.08,
+        "far": 0.69,
+        "csi": 0.068,
+        "fa_reduction_pct": 82.5,
+        "fa_saved_total": 33,
+        "fa_saved_per_year": 5.5
+      },
+      "20": {
+        "hits": 17,
+        "false_alarms": 27,
+        "misses": 207,
+        "pod": 0.076,
+        "far": 0.614,
+        "csi": 0.068,
+        "fa_reduction_pct": 74.1,
+        "fa_saved_total": 20,
+        "fa_saved_per_year": 3.3
+      },
+      "22": {
+        "hits": 14,
+        "false_alarms": 23,
+        "misses": 210,
+        "pod": 0.062,
+        "far": 0.622,
+        "csi": 0.057,
+        "fa_reduction_pct": 69.6,
+        "fa_saved_total": 16,
+        "fa_saved_per_year": 2.7
+      },
+      "25": {
+        "hits": 8,
+        "false_alarms": 19,
+        "misses": 216,
+        "pod": 0.036,
+        "far": 0.704,
+        "csi": 0.033,
+        "fa_reduction_pct": 63.2,
+        "fa_saved_total": 12,
+        "fa_saved_per_year": 2.0
+      },
+      "30": {
+        "hits": 2,
+        "false_alarms": 9,
+        "misses": 222,
+        "pod": 0.009,
+        "far": 0.818,
+        "csi": 0.009,
+        "fa_reduction_pct": 22.2,
+        "fa_saved_total": 2,
+        "fa_saved_per_year": 0.3
+      }
+    },
+    "5.5": {
+      "15": {
+        "hits": 37,
+        "false_alarms": 84,
+        "misses": 147,
+        "pod": 0.201,
+        "far": 0.694,
+        "csi": 0.138,
+        "fa_reduction_pct": 86.9,
+        "fa_saved_total": 73,
+        "fa_saved_per_year": 12.2
+      },
+      "18": {
+        "hits": 16,
+        "false_alarms": 42,
+        "misses": 168,
+        "pod": 0.087,
+        "far": 0.724,
+        "csi": 0.071,
+        "fa_reduction_pct": 73.8,
+        "fa_saved_total": 31,
+        "fa_saved_per_year": 5.2
+      },
+      "20": {
+        "hits": 15,
+        "false_alarms": 29,
+        "misses": 169,
+        "pod": 0.082,
+        "far": 0.659,
+        "csi": 0.07,
+        "fa_reduction_pct": 62.1,
+        "fa_saved_total": 18,
+        "fa_saved_per_year": 3.0
+      },
+      "22": {
+        "hits": 12,
+        "false_alarms": 25,
+        "misses": 172,
+        "pod": 0.065,
+        "far": 0.676,
+        "csi": 0.057,
+        "fa_reduction_pct": 56.0,
+        "fa_saved_total": 14,
+        "fa_saved_per_year": 2.3
+      },
+      "25": {
+        "hits": 6,
+        "false_alarms": 21,
+        "misses": 178,
+        "pod": 0.033,
+        "far": 0.778,
+        "csi": 0.029,
+        "fa_reduction_pct": 47.6,
+        "fa_saved_total": 10,
+        "fa_saved_per_year": 1.7
+      },
+      "30": {
+        "hits": 1,
+        "false_alarms": 10,
+        "misses": 183,
+        "pod": 0.005,
+        "far": 0.909,
+        "csi": 0.005,
+        "fa_reduction_pct": -10.0,
+        "fa_saved_total": -1,
+        "fa_saved_per_year": -0.2
+      }
+    },
+    "6.0": {
+      "15": {
+        "hits": 32,
+        "false_alarms": 89,
+        "misses": 116,
+        "pod": 0.216,
+        "far": 0.736,
+        "csi": 0.135,
+        "fa_reduction_pct": 80.9,
+        "fa_saved_total": 72,
+        "fa_saved_per_year": 12.0
+      },
+      "18": {
+        "hits": 14,
+        "false_alarms": 44,
+        "misses": 134,
+        "pod": 0.095,
+        "far": 0.759,
+        "csi": 0.073,
+        "fa_reduction_pct": 61.4,
+        "fa_saved_total": 27,
+        "fa_saved_per_year": 4.5
+      },
+      "20": {
+        "hits": 14,
+        "false_alarms": 30,
+        "misses": 134,
+        "pod": 0.095,
+        "far": 0.682,
+        "csi": 0.079,
+        "fa_reduction_pct": 43.3,
+        "fa_saved_total": 13,
+        "fa_saved_per_year": 2.2
+      },
+      "22": {
+        "hits": 11,
+        "false_alarms": 26,
+        "misses": 137,
+        "pod": 0.074,
+        "far": 0.703,
+        "csi": 0.063,
+        "fa_reduction_pct": 34.6,
+        "fa_saved_total": 9,
+        "fa_saved_per_year": 1.5
+      },
+      "25": {
+        "hits": 5,
+        "false_alarms": 22,
+        "misses": 143,
+        "pod": 0.034,
+        "far": 0.815,
+        "csi": 0.029,
+        "fa_reduction_pct": 22.7,
+        "fa_saved_total": 5,
+        "fa_saved_per_year": 0.8
+      },
+      "30": {
+        "hits": 1,
+        "false_alarms": 10,
+        "misses": 147,
+        "pod": 0.007,
+        "far": 0.909,
+        "csi": 0.006,
+        "fa_reduction_pct": -70.0,
+        "fa_saved_total": -7,
+        "fa_saved_per_year": -1.2
+      }
+    },
+    "6.5": {
+      "15": {
+        "hits": 25,
+        "false_alarms": 96,
+        "misses": 103,
+        "pod": 0.195,
+        "far": 0.793,
+        "csi": 0.112,
+        "fa_reduction_pct": 85.4,
+        "fa_saved_total": 82,
+        "fa_saved_per_year": 13.7
+      },
+      "18": {
+        "hits": 8,
+        "false_alarms": 50,
+        "misses": 120,
+        "pod": 0.062,
+        "far": 0.862,
+        "csi": 0.045,
+        "fa_reduction_pct": 72.0,
+        "fa_saved_total": 36,
+        "fa_saved_per_year": 6.0
+      },
+      "20": {
+        "hits": 8,
+        "false_alarms": 36,
+        "misses": 120,
+        "pod": 0.062,
+        "far": 0.818,
+        "csi": 0.049,
+        "fa_reduction_pct": 61.1,
+        "fa_saved_total": 22,
+        "fa_saved_per_year": 3.7
+      },
+      "22": {
+        "hits": 8,
+        "false_alarms": 29,
+        "misses": 120,
+        "pod": 0.062,
+        "far": 0.784,
+        "csi": 0.051,
+        "fa_reduction_pct": 51.7,
+        "fa_saved_total": 15,
+        "fa_saved_per_year": 2.5
+      },
+      "25": {
+        "hits": 3,
+        "false_alarms": 24,
+        "misses": 125,
+        "pod": 0.023,
+        "far": 0.889,
+        "csi": 0.02,
+        "fa_reduction_pct": 41.7,
+        "fa_saved_total": 10,
+        "fa_saved_per_year": 1.7
+      },
+      "30": {
+        "hits": 0,
+        "false_alarms": 11,
+        "misses": 128,
+        "pod": 0.0,
+        "far": 1.0,
+        "csi": 0.0,
+        "fa_reduction_pct": -27.3,
+        "fa_saved_total": -3,
+        "fa_saved_per_year": -0.5
+      }
+    },
+    "7.0": {
+      "15": {
+        "hits": 17,
+        "false_alarms": 104,
+        "misses": 88,
+        "pod": 0.162,
+        "far": 0.86,
+        "csi": 0.081,
+        "fa_reduction_pct": 80.8,
+        "fa_saved_total": 84,
+        "fa_saved_per_year": 14.0
+      },
+      "18": {
+        "hits": 3,
+        "false_alarms": 55,
+        "misses": 102,
+        "pod": 0.029,
+        "far": 0.948,
+        "csi": 0.019,
+        "fa_reduction_pct": 63.6,
+        "fa_saved_total": 35,
+        "fa_saved_per_year": 5.8
+      },
+      "20": {
+        "hits": 3,
+        "false_alarms": 41,
+        "misses": 102,
+        "pod": 0.029,
+        "far": 0.932,
+        "csi": 0.021,
+        "fa_reduction_pct": 51.2,
+        "fa_saved_total": 21,
+        "fa_saved_per_year": 3.5
+      },
+      "22": {
+        "hits": 3,
+        "false_alarms": 34,
+        "misses": 102,
+        "pod": 0.029,
+        "far": 0.919,
+        "csi": 0.022,
+        "fa_reduction_pct": 41.2,
+        "fa_saved_total": 14,
+        "fa_saved_per_year": 2.3
+      },
+      "25": {
+        "hits": 0,
+        "false_alarms": 27,
+        "misses": 105,
+        "pod": 0.0,
+        "far": 1.0,
+        "csi": 0.0,
+        "fa_reduction_pct": 25.9,
+        "fa_saved_total": 7,
+        "fa_saved_per_year": 1.2
+      },
+      "30": {
+        "hits": 0,
+        "false_alarms": 11,
+        "misses": 105,
+        "pod": 0.0,
+        "far": 1.0,
+        "csi": 0.0,
+        "fa_reduction_pct": -81.8,
+        "fa_saved_total": -9,
+        "fa_saved_per_year": -1.5
+      }
+    },
+    "7.5": {
+      "15": {
+        "hits": 14,
+        "false_alarms": 107,
+        "misses": 55,
+        "pod": 0.203,
+        "far": 0.884,
+        "csi": 0.08,
+        "fa_reduction_pct": 72.9,
+        "fa_saved_total": 78,
+        "fa_saved_per_year": 13.0
+      },
+      "18": {
+        "hits": 3,
+        "false_alarms": 55,
+        "misses": 66,
+        "pod": 0.043,
+        "far": 0.948,
+        "csi": 0.024,
+        "fa_reduction_pct": 47.3,
+        "fa_saved_total": 26,
+        "fa_saved_per_year": 4.3
+      },
+      "20": {
+        "hits": 3,
+        "false_alarms": 41,
+        "misses": 66,
+        "pod": 0.043,
+        "far": 0.932,
+        "csi": 0.027,
+        "fa_reduction_pct": 29.3,
+        "fa_saved_total": 12,
+        "fa_saved_per_year": 2.0
+      },
+      "22": {
+        "hits": 3,
+        "false_alarms": 34,
+        "misses": 66,
+        "pod": 0.043,
+        "far": 0.919,
+        "csi": 0.029,
+        "fa_reduction_pct": 14.7,
+        "fa_saved_total": 5,
+        "fa_saved_per_year": 0.8
+      },
+      "25": {
+        "hits": 0,
+        "false_alarms": 27,
+        "misses": 69,
+        "pod": 0.0,
+        "far": 1.0,
+        "csi": 0.0,
+        "fa_reduction_pct": -7.4,
+        "fa_saved_total": -2,
+        "fa_saved_per_year": -0.3
+      },
+      "30": {
+        "hits": 0,
+        "false_alarms": 11,
+        "misses": 69,
+        "pod": 0.0,
+        "far": 1.0,
+        "csi": 0.0,
+        "fa_reduction_pct": -163.6,
+        "fa_saved_total": -18,
+        "fa_saved_per_year": -3.0
+      }
+    },
+    "8.0": {
+      "15": {
+        "hits": 13,
+        "false_alarms": 108,
+        "misses": 38,
+        "pod": 0.255,
+        "far": 0.893,
+        "csi": 0.082,
+        "fa_reduction_pct": 64.8,
+        "fa_saved_total": 70,
+        "fa_saved_per_year": 11.7
+      },
+      "18": {
+        "hits": 3,
+        "false_alarms": 55,
+        "misses": 48,
+        "pod": 0.059,
+        "far": 0.948,
+        "csi": 0.028,
+        "fa_reduction_pct": 30.9,
+        "fa_saved_total": 17,
+        "fa_saved_per_year": 2.8
+      },
+      "20": {
+        "hits": 3,
+        "false_alarms": 41,
+        "misses": 48,
+        "pod": 0.059,
+        "far": 0.932,
+        "csi": 0.033,
+        "fa_reduction_pct": 7.3,
+        "fa_saved_total": 3,
+        "fa_saved_per_year": 0.5
+      },
+      "22": {
+        "hits": 3,
+        "false_alarms": 34,
+        "misses": 48,
+        "pod": 0.059,
+        "far": 0.919,
+        "csi": 0.035,
+        "fa_reduction_pct": -11.8,
+        "fa_saved_total": -4,
+        "fa_saved_per_year": -0.7
+      },
+      "25": {
+        "hits": 0,
+        "false_alarms": 27,
+        "misses": 51,
+        "pod": 0.0,
+        "far": 1.0,
+        "csi": 0.0,
+        "fa_reduction_pct": -40.7,
+        "fa_saved_total": -11,
+        "fa_saved_per_year": -1.8
+      },
+      "30": {
+        "hits": 0,
+        "false_alarms": 11,
+        "misses": 51,
+        "pod": 0.0,
+        "far": 1.0,
+        "csi": 0.0,
+        "fa_reduction_pct": -245.5,
+        "fa_saved_total": -27,
+        "fa_saved_per_year": -4.5
+      }
+    },
+    "9.0": {
+      "15": {
+        "hits": 9,
+        "false_alarms": 112,
+        "misses": 16,
+        "pod": 0.36,
+        "far": 0.926,
+        "csi": 0.066,
+        "fa_reduction_pct": 78.6,
+        "fa_saved_total": 88,
+        "fa_saved_per_year": 14.7
+      },
+      "18": {
+        "hits": 3,
+        "false_alarms": 55,
+        "misses": 22,
+        "pod": 0.12,
+        "far": 0.948,
+        "csi": 0.037,
+        "fa_reduction_pct": 56.4,
+        "fa_saved_total": 31,
+        "fa_saved_per_year": 5.2
+      },
+      "20": {
+        "hits": 3,
+        "false_alarms": 41,
+        "misses": 22,
+        "pod": 0.12,
+        "far": 0.932,
+        "csi": 0.045,
+        "fa_reduction_pct": 41.5,
+        "fa_saved_total": 17,
+        "fa_saved_per_year": 2.8
+      },
+      "22": {
+        "hits": 3,
+        "false_alarms": 34,
+        "misses": 22,
+        "pod": 0.12,
+        "far": 0.919,
+        "csi": 0.051,
+        "fa_reduction_pct": 29.4,
+        "fa_saved_total": 10,
+        "fa_saved_per_year": 1.7
+      },
+      "25": {
+        "hits": 0,
+        "false_alarms": 27,
+        "misses": 25,
+        "pod": 0.0,
+        "far": 1.0,
+        "csi": 0.0,
+        "fa_reduction_pct": 11.1,
+        "fa_saved_total": 3,
+        "fa_saved_per_year": 0.5
+      },
+      "30": {
+        "hits": 0,
+        "false_alarms": 11,
+        "misses": 25,
+        "pod": 0.0,
+        "far": 1.0,
+        "csi": 0.0,
+        "fa_reduction_pct": -118.2,
+        "fa_saved_total": -13,
+        "fa_saved_per_year": -2.2
+      }
+    }
+  },
+  "real_examples": {
+    "dry_false_alarm_suppressed": {
+      "rain_24h_mm": 34.7,
+      "soil_fill_pct": 28.0,
+      "obs_peak_m3_s": 1.23,
+      "gr4h_peak_m3_s": 0.58
+    },
+    "wet_flood_caught_below_rain_threshold": {
+      "rain_24h_mm": 4.8,
+      "soil_fill_pct": 84.0,
+      "obs_peak_m3_s": 26.27,
+      "gr4h_peak_m3_s": 21.0
+    }
+  },
+  "scientific_note": "Perfect-precipitation hindcast (2010\u20132015) isolating antecedent soil-moisture hydrology skill vs. raw 24h rainfall thresholds. Live NWP uncertainty is handled by K4 \u00b120% rainfall & \u00b13h timing bands."
+}
