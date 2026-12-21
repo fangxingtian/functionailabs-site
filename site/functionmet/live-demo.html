@@ -191,6 +191,21 @@
       </div>
     </section>
 
+    <!-- ML Data Validation & Anomaly QC Banner -->
+    <section id="ml-qc-card" class="card" style="margin-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+          <span style="font-weight:700;font-size:15px;">ML Data Validation &amp; Anomaly QC</span>
+          <span id="ml-qc-pill" class="pill pill-GREEN" style="padding:2px 10px;font-size:11px;">QC: LOADING</span>
+        </div>
+        <div id="ml-qc-summary" class="site-meta">Causal IsolationForest (14-day warm-up) + physical bounds &amp; stuck-sensor checks · scikit-learn</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+        <div class="mono" id="ml-qc-drift" style="font-size:12px;color:var(--muted);">Drift z-scores: —</div>
+        <a href="https://github.com/fangxingtian/functionailabs-site/blob/main/copilot/src/ml_validator.py" target="_blank" rel="noopener" class="mono" style="font-size:12px;color:#1d4ed8;text-decoration:none;font-weight:600;">View ml_validator.py →</a>
+      </div>
+    </section>
+
     <!-- Live Hydrograph + Site Matrix -->
     <div class="grid-2">
       <div class="card">
@@ -381,6 +396,21 @@
         frp.className = `pill pill-${hz.frost_ice.status}`;
         document.getElementById('hz-frost-val').textContent = `${hz.frost_ice.min_temp_c.toFixed(1)} °C`;
         document.getElementById('hz-frost-sub').textContent = `${hz.frost_ice.frost_hours_below_0c}h ≤ 0°C · Min ${(hz.frost_ice.min_time_utc || '').slice(5, 16).replace('T', ' ')}`;
+      }
+
+      // Populate ML Data Validation & Anomaly QC Banner
+      const ml = data.ml_validation;
+      if (ml) {
+        const pillMap = { PASS: 'GREEN', REVIEW: 'AMBER', FAIL: 'RED' };
+        const mp = document.getElementById('ml-qc-pill');
+        mp.textContent = `QC: ${ml.qc_status}`;
+        mp.className = `pill pill-${pillMap[ml.qc_status] || 'AMBER'}`;
+        const eaAge = ml.ea_gauge_age_hours != null ? ` · EA gauge age ${ml.ea_gauge_age_hours}h` : '';
+        document.getElementById('ml-qc-summary').textContent = `${ml.summary}${eaAge} · ${ml.model_name}`;
+        const dz = ml.drift_zscores || {};
+        if (dz.precip != null) {
+          document.getElementById('ml-qc-drift').textContent = `Drift z-scores (fcst vs 14d): Precip ${dz.precip >= 0 ? '+' : ''}${dz.precip}σ · Temp ${dz.temp >= 0 ? '+' : ''}${dz.temp}σ · Wind ${dz.wind_gust >= 0 ? '+' : ''}${dz.wind_gust}σ`;
+        }
       }
 
       renderHydrograph(data.hourly_forecast, 5.5);
