@@ -22,13 +22,13 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install NumPy (only external dependency)
-        run: pip install numpy
+      - name: Install Python dependencies (NumPy + scikit-learn)
+        run: pip install numpy scikit-learn
 
-      - name: Run unit tests (GR4H + Multi-Hazard Engine)
+      - name: Run unit tests (GR4H + Multi-Hazard + ML Validation)
         working-directory: copilot
         run: |
-          python3 -c "import tests.test_gr4h as t1, tests.test_risk_engine as t2; [getattr(t1, f)() for f in dir(t1) if f.startswith('test_')]; [getattr(t2, f)() for f in dir(t2) if f.startswith('test_')]; print('ALL UNIT TESTS PASSED')"
+          python3 -c "import tests.test_gr4h as t1, tests.test_risk_engine as t2, tests.test_ml_validator as t3; [getattr(t, f)() for t in (t1, t2, t3) for f in dir(t) if f.startswith('test_')]; print('ALL UNIT TESTS PASSED')"
 
       - name: Fetch live UK forecasts + EA river gauge & export live_status.json
         working-directory: copilot

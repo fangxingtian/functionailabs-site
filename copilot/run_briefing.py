@@ -16,6 +16,7 @@ from src.feeds import (
     fetch_open_meteo_hourly,
     fetch_uk_ea_river_status,
 )
+from src.ml_validator import validate_weather_feed_ml
 from src.risk_engine import evaluate_copilot, load_site_config
 
 
@@ -89,6 +90,7 @@ def main() -> int:
             feed, ea = build_offline_demo_feed(args.demo_scenario, lat=lat, lon=lon)
 
     summary = evaluate_copilot(feed, ea, cfg)
+    ml_report = validate_weather_feed_ml(feed, ea)
     md_text = render_markdown_briefing(summary)
     html_text = render_html_briefing(summary)
 
@@ -102,10 +104,14 @@ def main() -> int:
     if args.export_json:
         json_path = Path(args.export_json)
         json_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = asdict(summary)
+        payload["ml_validation"] = asdict(ml_report)
         json_path.write_text(
-            json.dumps(asdict(summary), indent=2), encoding="utf-8"
+            json.dumps(payload, indent=2), encoding="utf-8"
         )
         print(f"JSON Export:          {json_path.resolve()}")
+
+    print(f"ML Feed Validation:   {ml_report.summary}")
 
     print(f"Overall Status:       {summary.overall_status}")
     print(f"Feed Source:          {summary.feed_source}")

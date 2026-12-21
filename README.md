@@ -15,6 +15,10 @@ This repository hosts the **FunctionAI Labs / FunctionMet** website (`site/`) al
 - **Live UK Multi-Hazard Scoring (`copilot/src/feeds.py`, `copilot/src/risk_engine.py`):**
   - Free live **Open-Meteo** hourly forecasts (rain, ET0, 10m wind gusts in mph, 2m temperature in °C) + **UK Environment Agency** live Abingdon river gauge & flood warnings.
   - Evaluates **Flood & Rain (GR4H + K4 ±20% / ±3h uncertainty band)**, **Wind Gust (crane/working-at-height limits)**, and **Frost & Ice (overnight gritting/route ice)**.
+- **ML Data Validation & Walk-Forward Post-Processing (`copilot/src/ml_validator.py`):**
+  - Layer 1 physical sanity & sensor-health QC (UK meteorological bounds, stuck-sensor flatline detection, UK EA gauge freshness).
+  - Layer 2 causal multivariate `IsolationForest` (`scikit-learn`) fitted strictly on the 14-day warm-up baseline to flag anomalous forecast hours and track NWP-to-baseline drift z-scores.
+  - Strict chronological expanding-window `HistGradientBoostingRegressor` walk-forward residual calibration module with unit-tested out-of-sample RMSE/MAE verification.
 - **Zero-Cost Automated Publishing (`.github/workflows/daily-functionmet-deploy.yml`):**
   - Runs daily at **05:30 UTC**, runs unit tests, updates `site/functionmet/data/live_status.json`, and deploys `site/` to Cloudflare Pages via Wrangler.
 
