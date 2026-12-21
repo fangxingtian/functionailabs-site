@@ -1,15 +1,15 @@
 {
-  "issue_utc": "2026-12-21T15:30:15Z",
+  "issue_utc": "2026-12-21T15:38:26Z",
   "overall_status": "GREEN",
-  "baseline_peak_m3_s": 4.009705348069424,
-  "k4_min_peak_m3_s": 3.985266099701905,
-  "k4_max_peak_m3_s": 4.0257236406840375,
+  "baseline_peak_m3_s": 4.006481450061349,
+  "k4_min_peak_m3_s": 3.996213019999458,
+  "k4_max_peak_m3_s": 4.018908934717963,
   "hazards": {
     "flood_rain": {
       "status": "GREEN",
       "peak_m3_s": 4.01,
-      "k4_min_m3_s": 3.99,
-      "k4_max_m3_s": 4.03,
+      "k4_min_m3_s": 4.0,
+      "k4_max_m3_s": 4.02,
       "peak_time_utc": "2026-12-21T15:00",
       "soil_fill_pct": 71.6
     },
@@ -37,31 +37,20 @@
     "forecast_hours": 57,
     "physical_flags": [],
     "ea_gauge_fresh": true,
-    "ea_gauge_age_hours": 0.5,
-    "ml_anomaly_count": 1,
-    "ml_anomaly_rate_pct": 1.8,
-    "physical_extreme_count": 1,
+    "ea_gauge_age_hours": 0.64,
+    "ml_anomaly_count": 0,
+    "ml_anomaly_rate_pct": 0.0,
+    "physical_extreme_count": 0,
     "data_glitch_count": 0,
-    "worst_anomaly_score": -0.0584,
-    "flagged_timestamps_utc": [
-      "2026-12-21T15:00"
-    ],
-    "anomaly_classifications": [
-      {
-        "timestamp_utc": "2026-12-21T15:00",
-        "category": "PHYSICAL_EXTREME",
-        "score": -0.0584,
-        "precip_mm_h": 1.4,
-        "wind_gust_mph": 19.7,
-        "temp_c": 8.3
-      }
-    ],
+    "worst_anomaly_score": 0.0184,
+    "flagged_timestamps_utc": [],
+    "anomaly_classifications": [],
     "drift_zscores": {
-      "precip": -0.05,
+      "precip": -0.13,
       "temp": -0.65,
       "wind_gust": 0.07
     },
-    "summary": "QC PASS: 0 physical flag(s); IsolationForest flagged 1/57h (1 physical extreme, 0 data glitch)."
+    "summary": "QC PASS: 0 physical flag(s); IsolationForest flagged 0/57h (0 physical extreme, 0 data glitch)."
   },
   "multimodel_spread": {
     "source": "Open-Meteo Multi-Model API (ECMWF IFS \u00b7 NOAA GFS \u00b7 DWD ICON)",
