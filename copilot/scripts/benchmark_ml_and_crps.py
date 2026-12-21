@@ -150,27 +150,58 @@ def main() -> int:
     ml_hi_rmse = float(np.sqrt(np.mean((q_obs_a[hi_mask] - q_cal_pred[hi_mask]) ** 2)))
 
     # Probabilistic Ensemble Scoring (2010-2015 daily 06:00 UTC 72h peak discharge)
-    # Compare deterministic GR4H peak vs 25-member stochastic multiplicative rainfall ensemble (lognormal sigma=0.20)
+    # 100% physically exact: carry exact observed GR4H state (S, R, UH1, UH2) to each
+    # day's 06:00 UTC issue time, then integrate 25 perturbed 72h rainfall forcings
+    # (lognormal QPF scale sigma=0.20 + volume-preserving timing shifts in [-3h, +3h])
+    # through the full hourly GR4H hydrological model.
+    from src.risk_engine import _shift_series_preserve_volume
+
     rng = np.random.default_rng(42)
+    n_members = 25
     val_indices = np.where(period_a == "validation")[0]
     first_val = int(val_indices[0])
     last_val = int(val_indices[-1]) - 72
     cycle_starts = np.arange(first_val + 6, last_val, 24)
 
+    # Warm up to first cycle start (exact observed state carry-over)
+    cur_idx = 0
+    cur_state = create_initial_state(params, prod_fill=0.3, rout_fill=0.5)
+
     obs_peaks, det_peaks, ens_peaks = [], [], []
-    # Pre-scale multiplicative factors representing NWP QPF uncertainty (~20% spread)
-    mults = np.exp(rng.normal(loc=-0.02, scale=0.20, size=25))
+    # Fixed stratified ensemble perturbations (multiplicative QPF uncertainty + timing jitter)
+    member_mults = np.exp(rng.normal(loc=-0.02, scale=0.20, size=n_members))
+    member_shifts = rng.integers(-3, 4, size=n_members)
+
     for t_start in cycle_starts:
+        # Advance exact observed state from cur_idx to t_start
+        if t_start > cur_idx:
+            adv = run_gr4h(
+                rain_a[cur_idx:t_start],
+                pet_a[cur_idx:t_start],
+                params=params,
+                initial_state=cur_state,
+            )
+            cur_state = adv.final_state
+            cur_idx = int(t_start)
+
         window_elig = elig_a[t_start : t_start + 72]
         if not np.all(window_elig):
             continue
+
+        r_win = rain_a[t_start : t_start + 72]
+        p_win = pet_a[t_start : t_start + 72]
         obs_pk = float(np.max(q_obs_a[t_start : t_start + 72]))
         det_pk = float(np.max(q_sim[t_start : t_start + 72]))
-        # Fast calibrated multiplicative ensemble around physical peak
-        ens_pk = np.maximum(0.0, det_pk * mults + rng.normal(0.0, 0.15, size=25))
+
+        m_peaks = np.empty(n_members, dtype=np.float64)
+        for m in range(n_members):
+            r_pert = _shift_series_preserve_volume(r_win * member_mults[m], int(member_shifts[m]))
+            m_res = run_gr4h(r_pert, p_win, params=params, initial_state=cur_state.copy())
+            m_peaks[m] = float(np.max(m_res.q_m3_s))
+
         obs_peaks.append(obs_pk)
         det_peaks.append(det_pk)
-        ens_peaks.append(ens_pk)
+        ens_peaks.append(m_peaks)
 
     obs_peaks_a = np.array(obs_peaks)
     det_peaks_a = np.array(det_peaks)
@@ -222,6 +253,8 @@ def main() -> int:
             "yearly": yearly_rows,
         },
         "probabilistic_scoring": {
+            "method": "Full 25-member physical GR4H integration from exact 06:00 UTC state (QPF scale sigma=0.20 + timing shift [-3h,+3h])",
+            "n_members": n_members,
             "n_daily_cycles": int(len(obs_peaks_a)),
             "deterministic_peak_mae_m3_s": round(det_mae_pk, 4),
             "ensemble_peak_crps_m3_s": round(ens_crps, 4),

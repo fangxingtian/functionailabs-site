@@ -2,7 +2,7 @@
   "dataset": "River Ock at Abingdon (NRFA 39081, CAMELS-GB v2 hourly, 1999-2015)",
   "holdout_period": "2010-2015 (expanding yearly walk-forward, zero lookahead)",
   "n_holdout_hours": 51863,
-  "runtime_s": 6.83,
+  "runtime_s": 84.31,
   "walk_forward_ml": {
     "model": "HistGradientBoostingRegressor (residual calibration on GR4H)",
     "raw_rmse_m3_s": 0.5592,
@@ -77,24 +77,26 @@
     ]
   },
   "probabilistic_scoring": {
+    "method": "Full 25-member physical GR4H integration from exact 06:00 UTC state (QPF scale sigma=0.20 + timing shift [-3h,+3h])",
+    "n_members": 25,
     "n_daily_cycles": 2143,
     "deterministic_peak_mae_m3_s": 0.4092,
-    "ensemble_peak_crps_m3_s": 0.2971,
-    "crps_skill_vs_det": 0.2739,
+    "ensemble_peak_crps_m3_s": 0.3796,
+    "crps_skill_vs_det": 0.0723,
     "brier": {
       "amber_5_5": {
         "threshold_m3_s": 5.5,
         "event_rate_pct": 8.45,
-        "brier_score": 0.0215,
+        "brier_score": 0.0245,
         "climatology_brier": 0.0773,
-        "brier_skill_score": 0.7215
+        "brier_skill_score": 0.6835
       },
       "red_9_0": {
         "threshold_m3_s": 9.0,
         "event_rate_pct": 1.12,
-        "brier_score": 0.0092,
+        "brier_score": 0.0105,
         "climatology_brier": 0.0111,
-        "brier_skill_score": 0.1725
+        "brier_skill_score": 0.05
       }
     }
   }
