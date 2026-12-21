@@ -1,0 +1,101 @@
+{
+  "dataset": "River Ock at Abingdon (NRFA 39081, CAMELS-GB v2 hourly, 1999-2015)",
+  "holdout_period": "2010-2015 (expanding yearly walk-forward, zero lookahead)",
+  "n_holdout_hours": 51863,
+  "runtime_s": 6.83,
+  "walk_forward_ml": {
+    "model": "HistGradientBoostingRegressor (residual calibration on GR4H)",
+    "raw_rmse_m3_s": 0.5592,
+    "ml_rmse_m3_s": 0.4818,
+    "rmse_reduction_pct": 13.85,
+    "raw_mae_m3_s": 0.344,
+    "ml_mae_m3_s": 0.2697,
+    "mae_reduction_pct": 21.61,
+    "raw_kge": 0.9538,
+    "ml_kge": 0.9501,
+    "raw_nse": 0.9125,
+    "ml_nse": 0.935,
+    "high_flow_n_hours": 2862,
+    "high_flow_raw_rmse": 1.5918,
+    "high_flow_ml_rmse": 1.4425,
+    "high_flow_rmse_change_pct": 9.38,
+    "yearly": [
+      {
+        "year": 2010,
+        "n_hours": 8760,
+        "raw_rmse": 0.588,
+        "ml_rmse": 0.4802,
+        "rmse_change_pct": 18.34,
+        "raw_kge": 0.8238,
+        "ml_kge": 0.9238
+      },
+      {
+        "year": 2011,
+        "n_hours": 8760,
+        "raw_rmse": 0.2994,
+        "ml_rmse": 0.2985,
+        "rmse_change_pct": 0.29,
+        "raw_kge": 0.9055,
+        "ml_kge": 0.8431
+      },
+      {
+        "year": 2012,
+        "n_hours": 8779,
+        "raw_rmse": 0.7752,
+        "ml_rmse": 0.5932,
+        "rmse_change_pct": 23.48,
+        "raw_kge": 0.8163,
+        "ml_kge": 0.9102
+      },
+      {
+        "year": 2013,
+        "n_hours": 8687,
+        "raw_rmse": 0.5159,
+        "ml_rmse": 0.4215,
+        "rmse_change_pct": 18.31,
+        "raw_kge": 0.8964,
+        "ml_kge": 0.9124
+      },
+      {
+        "year": 2014,
+        "n_hours": 8124,
+        "raw_rmse": 0.7083,
+        "ml_rmse": 0.7107,
+        "rmse_change_pct": -0.33,
+        "raw_kge": 0.9444,
+        "ml_kge": 0.907
+      },
+      {
+        "year": 2015,
+        "n_hours": 8753,
+        "raw_rmse": 0.2908,
+        "ml_rmse": 0.2393,
+        "rmse_change_pct": 17.73,
+        "raw_kge": 0.9149,
+        "ml_kge": 0.8958
+      }
+    ]
+  },
+  "probabilistic_scoring": {
+    "n_daily_cycles": 2143,
+    "deterministic_peak_mae_m3_s": 0.4092,
+    "ensemble_peak_crps_m3_s": 0.2971,
+    "crps_skill_vs_det": 0.2739,
+    "brier": {
+      "amber_5_5": {
+        "threshold_m3_s": 5.5,
+        "event_rate_pct": 8.45,
+        "brier_score": 0.0215,
+        "climatology_brier": 0.0773,
+        "brier_skill_score": 0.7215
+      },
+      "red_9_0": {
+        "threshold_m3_s": 9.0,
+        "event_rate_pct": 1.12,
+        "brier_score": 0.0092,
+        "climatology_brier": 0.0111,
+        "brier_skill_score": 0.1725
+      }
+    }
+  }
+}

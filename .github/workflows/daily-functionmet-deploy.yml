@@ -30,19 +30,20 @@ jobs:
         run: |
           python3 -c "import tests.test_gr4h as t1, tests.test_risk_engine as t2, tests.test_ml_validator as t3; [getattr(t, f)() for t in (t1, t2, t3) for f in dir(t) if f.startswith('test_')]; print('ALL UNIT TESTS PASSED')"
 
-      - name: Fetch live UK forecasts + EA river gauge & export live_status.json
+      - name: Fetch live UK forecasts + Multi-Model Spread + EA gauge & archive snapshot
         working-directory: copilot
         run: |
           python3 run_briefing.py \
             --config config/sites.json \
             --prefix live_briefing \
-            --export-json ../site/functionmet/data/live_status.json
+            --export-json ../site/functionmet/data/live_status.json \
+            --archive-dir ../site/functionmet/data/archive
 
-      - name: Commit updated live_status.json
+      - name: Commit updated live_status.json and daily snapshot archive
         run: |
           git config user.name "FunctionMet Bot"
           git config user.email "bot@functionailabs.com"
-          git add site/functionmet/data/live_status.json
+          git add site/functionmet/data/live_status.json site/functionmet/data/archive/
           if git diff --staged --quiet; then
             echo "No status change to commit."
           else

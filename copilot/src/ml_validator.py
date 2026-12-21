@@ -42,8 +42,11 @@ class MLValidationReport:
     ea_gauge_age_hours: float | None = None
     ml_anomaly_count: int = 0
     ml_anomaly_rate_pct: float = 0.0
+    physical_extreme_count: int = 0
+    data_glitch_count: int = 0
     worst_anomaly_score: float = 0.0
     flagged_timestamps_utc: list[str] = field(default_factory=list)
+    anomaly_classifications: list[dict[str, Any]] = field(default_factory=list)
     drift_zscores: dict[str, float] = field(default_factory=dict)
     summary: str = ""
 
@@ -200,6 +203,10 @@ def validate_weather_feed_ml(
     )
     iso.fit(x_train_s)
 
+    physical_extreme_count = 0
+    data_glitch_count = 0
+    anomaly_classifications: list[dict[str, Any]] = []
+
     if len(x_fcst_s) > 0:
         preds = iso.predict(x_fcst_s)  # -1 = anomaly, 1 = normal
         scores = iso.decision_function(x_fcst_s)
@@ -208,6 +215,35 @@ def validate_weather_feed_ml(
         anom_rate = round(100.0 * anom_count / len(x_fcst_s), 1)
         worst_score = round(float(np.min(scores)), 4)
         flagged_ts = [feed.timestamps_utc[split + int(i)] for i in anom_idx[:10]]
+
+        # Separate coherent PHYSICAL_EXTREME (keep for trading/risk) vs DATA_GLITCH (quarantine)
+        for idx in anom_idx:
+            row = x_fcst[int(idx)]
+            p_val, dp_val, _, t_val, dt_val, w_val, dw_val = row
+            is_glitch = (
+                abs(dt_val) > 10.0
+                or abs(dw_val) > 45.0
+                or p_val < 0.0
+                or p_val > 120.0
+                or w_val < 0.0
+                or w_val > 130.0
+            )
+            label = "DATA_GLITCH" if is_glitch else "PHYSICAL_EXTREME"
+            if is_glitch:
+                data_glitch_count += 1
+            else:
+                physical_extreme_count += 1
+            if len(anomaly_classifications) < 10:
+                anomaly_classifications.append(
+                    {
+                        "timestamp_utc": feed.timestamps_utc[split + int(idx)],
+                        "category": label,
+                        "score": round(float(scores[int(idx)]), 4),
+                        "precip_mm_h": round(float(p_val), 2),
+                        "wind_gust_mph": round(float(w_val), 1),
+                        "temp_c": round(float(t_val), 1),
+                    }
+                )
     else:
         anom_count = 0
         anom_rate = 0.0
@@ -217,8 +253,8 @@ def validate_weather_feed_ml(
     if any(
         f in {"precip_out_of_uk_bounds", "temp_out_of_uk_bounds", "wind_gust_out_of_uk_bounds"}
         for f in physical_flags
-    ):
-        qc_status = "FAIL"
+    ) or data_glitch_count > 0:
+        qc_status = "FAIL" if any(f.endswith("_out_of_uk_bounds") for f in physical_flags) else "REVIEW"
     elif physical_flags or anom_rate > 15.0:
         qc_status = "REVIEW"
     else:
@@ -226,7 +262,8 @@ def validate_weather_feed_ml(
 
     summary = (
         f"QC {qc_status}: {len(physical_flags)} physical flag(s); "
-        f"causal IsolationForest flagged {anom_count}/{forecast_hours} forecast hours ({anom_rate:.1f}%)."
+        f"IsolationForest flagged {anom_count}/{forecast_hours}h "
+        f"({physical_extreme_count} physical extreme, {data_glitch_count} data glitch)."
     )
 
     return MLValidationReport(
@@ -239,8 +276,11 @@ def validate_weather_feed_ml(
         ea_gauge_age_hours=ea_age_h,
         ml_anomaly_count=anom_count,
         ml_anomaly_rate_pct=anom_rate,
+        physical_extreme_count=physical_extreme_count,
+        data_glitch_count=data_glitch_count,
         worst_anomaly_score=worst_score,
         flagged_timestamps_utc=flagged_ts,
+        anomaly_classifications=anomaly_classifications,
         drift_zscores=drift_zscores,
         summary=summary,
     )

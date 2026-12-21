@@ -13,6 +13,8 @@ from src.briefing import render_html_briefing, render_markdown_briefing
 from src.feeds import (
     EARiverStatus,
     build_offline_demo_feed,
+    build_offline_multimodel_spread,
+    fetch_multimodel_spread,
     fetch_open_meteo_hourly,
     fetch_uk_ea_river_status,
 )
@@ -55,6 +57,11 @@ def main() -> int:
         default=None,
         help="Optional path to write live_status.json for Cloudflare Pages frontend.",
     )
+    parser.add_argument(
+        "--archive-dir",
+        default=None,
+        help="Optional directory to append immutable daily YYYY-MM-DD.json issue-time snapshots.",
+    )
     args = parser.parse_args()
 
     cfg = load_site_config(args.config)
@@ -65,6 +72,7 @@ def main() -> int:
 
     if args.offline:
         feed, ea = build_offline_demo_feed(args.demo_scenario, lat=lat, lon=lon)
+        mm_spread = build_offline_multimodel_spread()
     else:
         try:
             feed = fetch_open_meteo_hourly(lat=lat, lon=lon, past_days=14, forecast_days=3)
@@ -82,12 +90,18 @@ def main() -> int:
                     active_warnings=[],
                     note=f"EA fetch skipped: {ea_err}",
                 )
+            try:
+                mm_spread = fetch_multimodel_spread(lat=lat, lon=lon, forecast_days=3)
+            except Exception as mm_err:
+                mm_spread = build_offline_multimodel_spread()
+                mm_spread["source"] = f"Fallback ({mm_err})"
         except Exception as err:
             print(
                 f"[warn] Live Open-Meteo fetch failed ({err}); falling back to offline fixture '{args.demo_scenario}'.",
                 file=sys.stderr,
             )
             feed, ea = build_offline_demo_feed(args.demo_scenario, lat=lat, lon=lon)
+            mm_spread = build_offline_multimodel_spread()
 
     summary = evaluate_copilot(feed, ea, cfg)
     ml_report = validate_weather_feed_ml(feed, ea)
@@ -106,10 +120,29 @@ def main() -> int:
         json_path.parent.mkdir(parents=True, exist_ok=True)
         payload = asdict(summary)
         payload["ml_validation"] = asdict(ml_report)
+        payload["multimodel_spread"] = mm_spread
         json_path.write_text(
             json.dumps(payload, indent=2), encoding="utf-8"
         )
         print(f"JSON Export:          {json_path.resolve()}")
+
+    if args.archive_dir:
+        arch_dir = Path(args.archive_dir)
+        arch_dir.mkdir(parents=True, exist_ok=True)
+        day_tag = summary.fetched_utc[:10]
+        snap_path = arch_dir / f"{day_tag}.json"
+        snap = {
+            "issue_utc": summary.fetched_utc,
+            "overall_status": summary.overall_status,
+            "baseline_peak_m3_s": summary.baseline_peak_m3_s,
+            "k4_min_peak_m3_s": summary.k4_min_peak_m3_s,
+            "k4_max_peak_m3_s": summary.k4_max_peak_m3_s,
+            "hazards": summary.hazards,
+            "ml_validation": asdict(ml_report),
+            "multimodel_spread": mm_spread,
+        }
+        snap_path.write_text(json.dumps(snap, indent=2), encoding="utf-8")
+        print(f"Snapshot Archive:     {snap_path.resolve()}")
 
     print(f"ML Feed Validation:   {ml_report.summary}")
 

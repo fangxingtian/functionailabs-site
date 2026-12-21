@@ -67,3 +67,17 @@ def test_walk_forward_gradient_boosting_reduces_systematic_bias() -> None:
     assert res.calibrated_rmse < res.raw_rmse
     assert res.rmse_reduction_pct > 20.0
     assert res.calibrated_mae < res.raw_mae
+
+
+def test_implausible_temp_jump_classified_as_data_glitch() -> None:
+    feed, ea = build_offline_demo_feed("wet_winter_front")
+    n = len(feed.precip_mm_h)
+    hours = np.arange(n, dtype=np.float64)
+    feed.temp_c = 10.0 + 2.5 * np.sin(2.0 * np.pi * hours / 24.0)
+    feed.wind_gust_mph = 15.0 + 3.0 * np.cos(2.0 * np.pi * hours / 18.0)
+    # Inject physically implausible 18C 1-hour sensor glitch
+    feed.temp_c[feed.forecast_start_idx + 12] = -8.0
+    report = validate_weather_feed_ml(feed, ea)
+    assert report.data_glitch_count >= 1
+    assert report.qc_status in {"REVIEW", "FAIL"}
+

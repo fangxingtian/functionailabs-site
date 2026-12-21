@@ -303,3 +303,104 @@ def build_offline_demo_feed(
         note="Offline demonstration fixture used (no live network call).",
     )
     return feed, ea
+
+
+def build_offline_multimodel_spread() -> dict[str, Any]:
+    """Deterministic offline multi-model spread fixture (ECMWF IFS, GFS, ICON)."""
+    models = {
+        "ECMWF IFS": {"rain_72h_mm": 32.0, "peak_wind_mph": 47.0, "min_temp_c": -0.6},
+        "NOAA GFS": {"rain_72h_mm": 28.4, "peak_wind_mph": 43.5, "min_temp_c": 0.2},
+        "DWD ICON": {"rain_72h_mm": 34.8, "peak_wind_mph": 49.2, "min_temp_c": -1.1},
+    }
+    rains = [v["rain_72h_mm"] for v in models.values()]
+    winds = [v["peak_wind_mph"] for v in models.values()]
+    temps = [v["min_temp_c"] for v in models.values()]
+    return {
+        "source": "Offline Multi-Model Fixture",
+        "horizon_hours": 72,
+        "models": models,
+        "spread": {
+            "rain_72h_range_mm": round(max(rains) - min(rains), 1),
+            "peak_wind_range_mph": round(max(winds) - min(winds), 1),
+            "min_temp_range_c": round(max(temps) - min(temps), 1),
+        },
+        "agreement": "MODERATE",
+    }
+
+
+def fetch_multimodel_spread(
+    lat: float = DEFAULT_LAT,
+    lon: float = DEFAULT_LON,
+    forecast_days: int = 3,
+) -> dict[str, Any]:
+    """Fetch 72h multi-model NWP spread (ECMWF IFS vs NOAA GFS vs DWD ICON) via Open-Meteo."""
+    model_specs = [
+        ("ECMWF IFS", "ecmwf_ifs025"),
+        ("NOAA GFS", "gfs_seamless"),
+        ("DWD ICON", "icon_seamless"),
+    ]
+    params = urllib.parse.urlencode(
+        {
+            "latitude": f"{lat:.4f}",
+            "longitude": f"{lon:.4f}",
+            "hourly": "precipitation,wind_gusts_10m,temperature_2m",
+            "models": ",".join(code for _, code in model_specs),
+            "wind_speed_unit": "mph",
+            "forecast_days": str(forecast_days),
+            "timezone": "UTC",
+        }
+    )
+    url = f"https://api.open-meteo.com/v1/forecast?{params}"
+    data = _http_get_json(url)
+    hourly = data.get("hourly", {})
+
+    models: dict[str, dict[str, float]] = {}
+    for label, code in model_specs:
+        p_arr = np.array(
+            [float(x) if x is not None else 0.0 for x in hourly.get(f"precipitation_{code}", [])],
+            dtype=np.float64,
+        )
+        w_arr = np.array(
+            [float(x) if x is not None else 0.0 for x in hourly.get(f"wind_gusts_10m_{code}", [])],
+            dtype=np.float64,
+        )
+        t_arr = np.array(
+            [float(x) if x is not None else np.nan for x in hourly.get(f"temperature_2m_{code}", [])],
+            dtype=np.float64,
+        )
+        if len(p_arr) == 0:
+            continue
+        models[label] = {
+            "rain_72h_mm": round(float(np.sum(p_arr)), 1),
+            "peak_wind_mph": round(float(np.max(w_arr)), 1) if len(w_arr) else 0.0,
+            "min_temp_c": round(float(np.nanmin(t_arr)), 1) if np.any(np.isfinite(t_arr)) else 0.0,
+        }
+
+    if not models:
+        raise RuntimeError("Open-Meteo multi-model response contained no model series.")
+
+    rains = [v["rain_72h_mm"] for v in models.values()]
+    winds = [v["peak_wind_mph"] for v in models.values()]
+    temps = [v["min_temp_c"] for v in models.values()]
+    rain_range = round(max(rains) - min(rains), 1)
+    wind_range = round(max(winds) - min(winds), 1)
+    temp_range = round(max(temps) - min(temps), 1)
+
+    if rain_range >= 15.0 or wind_range >= 12.0 or temp_range >= 4.0:
+        agreement = "DIVERGENT"
+    elif rain_range >= 6.0 or wind_range >= 6.0 or temp_range >= 2.0:
+        agreement = "MODERATE"
+    else:
+        agreement = "HIGH"
+
+    return {
+        "source": "Open-Meteo Multi-Model API (ECMWF IFS · NOAA GFS · DWD ICON)",
+        "horizon_hours": forecast_days * 24,
+        "models": models,
+        "spread": {
+            "rain_72h_range_mm": rain_range,
+            "peak_wind_range_mph": wind_range,
+            "min_temp_range_c": temp_range,
+        },
+        "agreement": agreement,
+    }

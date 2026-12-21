@@ -206,6 +206,26 @@
       </div>
     </section>
 
+    <!-- Multi-Model NWP Spread (ECMWF IFS vs NOAA GFS vs DWD ICON) + Real ML & CRPS Benchmark -->
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-weight:700;font-size:15px;">Multi-Model NWP Spread (72h)</span>
+          <span id="mm-agree-pill" class="pill pill-GREEN" style="padding:2px 10px;font-size:11px;">AGREEMENT: —</span>
+        </div>
+        <div class="site-meta" style="margin-bottom:10px;">ECMWF IFS vs. NOAA GFS vs. DWD ICON consensus &amp; model-divergence check</div>
+        <div id="mm-table" class="mono" style="font-size:12px;line-height:1.7;">Loading multi-model spread…</div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-weight:700;font-size:15px;">17-Yr Walk-Forward ML &amp; CRPS Benchmark</span>
+          <span class="pill pill-GREEN" style="padding:2px 10px;font-size:11px;">ZERO LOOKAHEAD</span>
+        </div>
+        <div class="site-meta" style="margin-bottom:10px;">Expanding yearly HistGradientBoosting residual calibration on 51,863 held-out hours (2010–2015)</div>
+        <div id="ml-bench-body" class="mono" style="font-size:12px;line-height:1.7;">Loading real-data ML benchmark…</div>
+      </div>
+    </div>
+
     <!-- Live Hydrograph + Site Matrix -->
     <div class="grid-2">
       <div class="card">
@@ -413,6 +433,21 @@
         }
       }
 
+      // Populate Multi-Model NWP Spread (ECMWF IFS vs NOAA GFS vs DWD ICON)
+      const mm = data.multimodel_spread;
+      if (mm && mm.models) {
+        const agreeMap = { HIGH: 'GREEN', MODERATE: 'AMBER', DIVERGENT: 'RED' };
+        const ap = document.getElementById('mm-agree-pill');
+        ap.textContent = `AGREEMENT: ${mm.agreement}`;
+        ap.className = `pill pill-${agreeMap[mm.agreement] || 'AMBER'}`;
+        const rows = Object.entries(mm.models).map(([name, m]) =>
+          `<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:3px 0;"><span><strong>${name}</strong></span><span>Rain ${m.rain_72h_mm} mm · Gust ${m.peak_wind_mph} mph · Min ${m.min_temp_c}°C</span></div>`
+        ).join('');
+        const sp = mm.spread || {};
+        document.getElementById('mm-table').innerHTML = rows +
+          `<div style="margin-top:6px;color:var(--muted);">Spread (max−min): Rain Δ${sp.rain_72h_range_mm} mm · Gust Δ${sp.peak_wind_range_mph} mph · Temp Δ${sp.min_temp_range_c}°C</div>`;
+      }
+
       renderHydrograph(data.hourly_forecast, 5.5);
 
       document.getElementById('site-list').innerHTML = (data.site_assessments || []).map(s => `
@@ -477,15 +512,31 @@
         `Only <strong>${wet.rain_24h_mm} mm</strong> fell in 24h, but on <strong>${wet.soil_fill_pct}% saturated soil</strong>. Generic rain app missed it completely — actual River Ock surged to <strong>${wet.obs_peak_m3_s} m³/s</strong> and GR4H caught it at <strong>${wet.gr4h_peak_m3_s} m³/s</strong> (RED).`;
     }
 
+    function renderMLBenchmark(mb) {
+      if (!mb || !mb.walk_forward_ml) return;
+      const w = mb.walk_forward_ml;
+      const p = mb.probabilistic_scoring || {};
+      const amb = (p.brier || {}).amber_5_5 || {};
+      document.getElementById('ml-bench-body').innerHTML = `
+        <div>Holdout RMSE: <strong>${w.raw_rmse_m3_s} → ${w.ml_rmse_m3_s} m³/s</strong> (<strong style="color:var(--green);">−${w.rmse_reduction_pct}%</strong>) · MAE: <strong>−${w.mae_reduction_pct}%</strong> · NSE: <strong>${w.raw_nse} → ${w.ml_nse}</strong></div>
+        <div>High-Flow Tail (≥5.5 m³/s, ${w.high_flow_n_hours}h): RMSE <strong>${w.high_flow_raw_rmse} → ${w.high_flow_ml_rmse} m³/s</strong> (<strong>−${w.high_flow_rmse_change_pct}%</strong>)</div>
+        <div>Ensemble Peak CRPS (${p.n_daily_cycles} cycles): <strong>${p.ensemble_peak_crps_m3_s} m³/s</strong> vs Det MAE ${p.deterministic_peak_mae_m3_s} (<strong>+${Math.round((p.crps_skill_vs_det || 0) * 100)}% skill</strong>) · Amber BSS: <strong>${amb.brier_skill_score}</strong></div>
+      `;
+    }
+
     async function boot() {
-      const [liveResp, btResp] = await Promise.all([
+      const [liveResp, btResp, mbResp] = await Promise.all([
         fetch('/functionmet/data/live_status.json', { cache: 'no-store' }),
         fetch('/functionmet/data/backtest_summary.json', { cache: 'no-store' }),
+        fetch('/functionmet/data/ml_benchmark.json', { cache: 'no-store' }).catch(() => null),
       ]);
       const liveData = await liveResp.json();
       BACKTEST = await btResp.json();
       renderLive(liveData);
       renderExamples(BACKTEST);
+      if (mbResp && mbResp.ok) {
+        renderMLBenchmark(await mbResp.json());
+      }
       updateSimulator();
     }
 
