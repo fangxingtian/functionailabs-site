@@ -1,0 +1,102 @@
+{
+  "issue_utc": "2026-12-25T12:29:41Z",
+  "overall_status": "AMBER",
+  "baseline_peak_m3_s": 2.9358312993126643,
+  "k4_min_peak_m3_s": 2.9358312993126643,
+  "k4_max_peak_m3_s": 2.9358312993126643,
+  "hazards": {
+    "flood_rain": {
+      "status": "GREEN",
+      "peak_m3_s": 2.94,
+      "k4_min_m3_s": 2.94,
+      "k4_max_m3_s": 2.94,
+      "peak_time_utc": "2026-12-25T12:00",
+      "soil_fill_pct": 71.5
+    },
+    "wind_gust": {
+      "status": "AMBER",
+      "peak_mph": 35.3,
+      "peak_time_utc": "2026-12-26T14:00",
+      "hours_above_amber": 1,
+      "amber_mph": 35.0,
+      "red_mph": 45.0
+    },
+    "frost_ice": {
+      "status": "GREEN",
+      "min_temp_c": 3.5,
+      "min_time_utc": "2026-12-27T08:00",
+      "frost_hours_below_0c": 0,
+      "amber_c": 2.0,
+      "red_c": 0.0
+    }
+  },
+  "ml_validation": {
+    "qc_status": "PASS",
+    "model_name": "IsolationForest (causal 14d warm-up)",
+    "warmup_hours": 348,
+    "forecast_hours": 60,
+    "physical_flags": [],
+    "ea_gauge_fresh": true,
+    "ea_gauge_age_hours": 0.49,
+    "ml_anomaly_count": 2,
+    "ml_anomaly_rate_pct": 3.3,
+    "physical_extreme_count": 2,
+    "data_glitch_count": 0,
+    "worst_anomaly_score": -0.1289,
+    "flagged_timestamps_utc": [
+      "2026-12-26T15:00",
+      "2026-12-26T16:00"
+    ],
+    "anomaly_classifications": [
+      {
+        "timestamp_utc": "2026-12-26T15:00",
+        "category": "PHYSICAL_EXTREME",
+        "score": -0.1289,
+        "precip_mm_h": 1.7,
+        "wind_gust_mph": 33.8,
+        "temp_c": 8.5
+      },
+      {
+        "timestamp_utc": "2026-12-26T16:00",
+        "category": "PHYSICAL_EXTREME",
+        "score": -0.1114,
+        "precip_mm_h": 2.0,
+        "wind_gust_mph": 22.4,
+        "temp_c": 7.5
+      }
+    ],
+    "drift_zscores": {
+      "precip": -0.02,
+      "temp": 0.19,
+      "wind_gust": 0.58
+    },
+    "summary": "QC PASS: 0 physical flag(s); IsolationForest flagged 2/60h (2 physical extreme, 0 data glitch)."
+  },
+  "multimodel_spread": {
+    "source": "Open-Meteo Multi-Model API (ECMWF IFS \u00b7 NOAA GFS \u00b7 DWD ICON)",
+    "horizon_hours": 72,
+    "models": {
+      "ECMWF IFS": {
+        "rain_72h_mm": 4.6,
+        "peak_wind_mph": 36.5,
+        "min_temp_c": 3.6
+      },
+      "NOAA GFS": {
+        "rain_72h_mm": 4.5,
+        "peak_wind_mph": 43.2,
+        "min_temp_c": 2.6
+      },
+      "DWD ICON": {
+        "rain_72h_mm": 3.5,
+        "peak_wind_mph": 36.2,
+        "min_temp_c": 4.2
+      }
+    },
+    "spread": {
+      "rain_72h_range_mm": 1.1,
+      "peak_wind_range_mph": 7.0,
+      "min_temp_range_c": 1.6
+    },
+    "agreement": "MODERATE"
+  }
+}
