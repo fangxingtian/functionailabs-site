@@ -1,0 +1,111 @@
+{
+  "issue_utc": "2026-12-26T11:50:27Z",
+  "overall_status": "AMBER",
+  "baseline_peak_m3_s": 2.6889647052994556,
+  "k4_min_peak_m3_s": 2.6889647052994556,
+  "k4_max_peak_m3_s": 2.786236195660021,
+  "hazards": {
+    "flood_rain": {
+      "status": "GREEN",
+      "peak_m3_s": 2.69,
+      "k4_min_m3_s": 2.69,
+      "k4_max_m3_s": 2.79,
+      "peak_time_utc": "2026-12-26T11:00",
+      "soil_fill_pct": 71.3
+    },
+    "wind_gust": {
+      "status": "AMBER",
+      "peak_mph": 38.0,
+      "peak_time_utc": "2026-12-26T14:00",
+      "hours_above_amber": 1,
+      "amber_mph": 35.0,
+      "red_mph": 45.0
+    },
+    "frost_ice": {
+      "status": "GREEN",
+      "min_temp_c": 4.7,
+      "min_time_utc": "2026-12-27T05:00",
+      "frost_hours_below_0c": 0,
+      "amber_c": 2.0,
+      "red_c": 0.0
+    }
+  },
+  "ml_validation": {
+    "qc_status": "PASS",
+    "model_name": "IsolationForest (causal 14d warm-up)",
+    "warmup_hours": 347,
+    "forecast_hours": 61,
+    "physical_flags": [],
+    "ea_gauge_fresh": true,
+    "ea_gauge_age_hours": 0.34,
+    "ml_anomaly_count": 3,
+    "ml_anomaly_rate_pct": 4.9,
+    "physical_extreme_count": 3,
+    "data_glitch_count": 0,
+    "worst_anomaly_score": -0.1231,
+    "flagged_timestamps_utc": [
+      "2026-12-26T14:00",
+      "2026-12-26T15:00",
+      "2026-12-26T16:00"
+    ],
+    "anomaly_classifications": [
+      {
+        "timestamp_utc": "2026-12-26T14:00",
+        "category": "PHYSICAL_EXTREME",
+        "score": -0.048,
+        "precip_mm_h": 0.3,
+        "wind_gust_mph": 38.0,
+        "temp_c": 12.4
+      },
+      {
+        "timestamp_utc": "2026-12-26T15:00",
+        "category": "PHYSICAL_EXTREME",
+        "score": -0.1231,
+        "precip_mm_h": 1.1,
+        "wind_gust_mph": 34.0,
+        "temp_c": 8.1
+      },
+      {
+        "timestamp_utc": "2026-12-26T16:00",
+        "category": "PHYSICAL_EXTREME",
+        "score": -0.0727,
+        "precip_mm_h": 1.3,
+        "wind_gust_mph": 24.6,
+        "temp_c": 7.3
+      }
+    ],
+    "drift_zscores": {
+      "precip": -0.09,
+      "temp": -0.23,
+      "wind_gust": 0.46
+    },
+    "summary": "QC PASS: 0 physical flag(s); IsolationForest flagged 3/61h (3 physical extreme, 0 data glitch)."
+  },
+  "multimodel_spread": {
+    "source": "Open-Meteo Multi-Model API (ECMWF IFS \u00b7 NOAA GFS \u00b7 DWD ICON)",
+    "horizon_hours": 72,
+    "models": {
+      "ECMWF IFS": {
+        "rain_72h_mm": 3.3,
+        "peak_wind_mph": 43.8,
+        "min_temp_c": 3.7
+      },
+      "NOAA GFS": {
+        "rain_72h_mm": 3.6,
+        "peak_wind_mph": 41.8,
+        "min_temp_c": 3.5
+      },
+      "DWD ICON": {
+        "rain_72h_mm": 2.1,
+        "peak_wind_mph": 40.3,
+        "min_temp_c": 3.5
+      }
+    },
+    "spread": {
+      "rain_72h_range_mm": 1.5,
+      "peak_wind_range_mph": 3.5,
+      "min_temp_range_c": 0.2
+    },
+    "agreement": "HIGH"
+  }
+}
