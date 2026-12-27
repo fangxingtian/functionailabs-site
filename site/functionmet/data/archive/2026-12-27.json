@@ -1,5 +1,5 @@
 {
-  "issue_utc": "2026-12-27T21:37:01Z",
+  "issue_utc": "2026-12-27T21:45:40Z",
   "overall_status": "GREEN",
   "baseline_peak_m3_s": 2.8309626333296345,
   "k4_min_peak_m3_s": 2.8309626333296345,
@@ -37,7 +37,7 @@
     "forecast_hours": 51,
     "physical_flags": [],
     "ea_gauge_fresh": true,
-    "ea_gauge_age_hours": 0.37,
+    "ea_gauge_age_hours": 0.51,
     "ml_anomaly_count": 0,
     "ml_anomaly_rate_pct": 0.0,
     "physical_extreme_count": 0,
