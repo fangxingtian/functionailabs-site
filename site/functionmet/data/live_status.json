@@ -2,32 +2,32 @@
   "catchment_name": "River Ock at Abingdon (NRFA 39081)",
   "calibration_provenance": "K3-RELEASE-001 (2010-2015 holdout: KGE 0.954, NSE 0.912, RMSE 0.559 m3/s)",
   "feed_source": "Open-Meteo Live API",
-  "fetched_utc": "2026-12-27T20:12:59Z",
-  "forecast_start_utc": "2026-12-27T20:00",
+  "fetched_utc": "2026-12-27T21:37:01Z",
+  "forecast_start_utc": "2026-12-27T21:00",
   "forecast_end_utc": "2026-12-29T23:00",
   "warmup_days": 15,
-  "forecast_hours": 52,
-  "antecedent_soil_fill_pct": 71.38550791906799,
-  "antecedent_routing_fill_pct": 27.127496821021346,
+  "forecast_hours": 51,
+  "antecedent_soil_fill_pct": 71.37355284367418,
+  "antecedent_routing_fill_pct": 27.13733299440709,
   "forecast_total_rain_mm": 0.8,
   "forecast_max_24h_rain_mm": 0.8,
-  "baseline_peak_m3_s": 2.8309575296890195,
-  "k4_min_peak_m3_s": 2.8309575296890195,
-  "k4_max_peak_m3_s": 2.8309575296890195,
+  "baseline_peak_m3_s": 2.8309626333296345,
+  "k4_min_peak_m3_s": 2.8309626333296345,
+  "k4_max_peak_m3_s": 2.8309626333296345,
   "peak_time_utc": "2026-12-28T09:00",
   "scenario_peaks_m3_s": {
-    "baseline": 2.8309575296890195,
-    "rain_x08": 2.8309575296890195,
-    "rain_x12": 2.8309575296890195,
-    "timing_minus3h": 2.8309575296890195,
-    "timing_plus3h": 2.8309575296890195
+    "baseline": 2.8309626333296345,
+    "rain_x08": 2.8309626333296345,
+    "rain_x12": 2.8309626333296345,
+    "timing_minus3h": 2.8309626333296345,
+    "timing_plus3h": 2.8309626333296345
   },
   "ea_status": {
     "source": "UK Environment Agency Live API",
     "station_label": "Abingdon",
     "river_name": "River Ock",
-    "latest_level_m": -0.346,
-    "latest_reading_utc": "2026-12-27T19:45:00Z",
+    "latest_level_m": -0.345,
+    "latest_reading_utc": "2026-12-27T21:15:00Z",
     "active_warnings": [],
     "note": ""
   },
@@ -41,9 +41,9 @@
       "wind_status": "GREEN",
       "frost_status": "GREEN",
       "confidence": "HIGH",
-      "baseline_peak_m3_s": 2.8309575296890195,
-      "k4_min_peak_m3_s": 2.8309575296890195,
-      "k4_max_peak_m3_s": 2.8309575296890195,
+      "baseline_peak_m3_s": 2.8309626333296345,
+      "k4_min_peak_m3_s": 2.8309626333296345,
+      "k4_max_peak_m3_s": 2.8309626333296345,
       "peak_time_utc": "2026-12-28T09:00",
       "amber_threshold_m3_s": 5.5,
       "red_threshold_m3_s": 9.0,
@@ -64,9 +64,9 @@
       "wind_status": "GREEN",
       "frost_status": "GREEN",
       "confidence": "HIGH",
-      "baseline_peak_m3_s": 2.8309575296890195,
-      "k4_min_peak_m3_s": 2.8309575296890195,
-      "k4_max_peak_m3_s": 2.8309575296890195,
+      "baseline_peak_m3_s": 2.8309626333296345,
+      "k4_min_peak_m3_s": 2.8309626333296345,
+      "k4_max_peak_m3_s": 2.8309626333296345,
       "peak_time_utc": "2026-12-28T09:00",
       "amber_threshold_m3_s": 7.0,
       "red_threshold_m3_s": 11.5,
@@ -87,9 +87,9 @@
       "wind_status": "GREEN",
       "frost_status": "GREEN",
       "confidence": "HIGH",
-      "baseline_peak_m3_s": 2.8309575296890195,
-      "k4_min_peak_m3_s": 2.8309575296890195,
-      "k4_max_peak_m3_s": 2.8309575296890195,
+      "baseline_peak_m3_s": 2.8309626333296345,
+      "k4_min_peak_m3_s": 2.8309626333296345,
+      "k4_max_peak_m3_s": 2.8309626333296345,
       "peak_time_utc": "2026-12-28T09:00",
       "amber_threshold_m3_s": 4.5,
       "red_threshold_m3_s": 8.0,
@@ -106,22 +106,13 @@
   "false_alarms_suppressed_count": 0,
   "hourly_forecast": [
     {
-      "time_utc": "2026-12-27T20:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 2.749,
-      "k4_min_m3_s": 2.749,
-      "k4_max_m3_s": 2.749,
-      "wind_gust_mph": 24.8,
-      "temp_c": 11.3
-    },
-    {
       "time_utc": "2026-12-27T21:00",
       "rain_mm": 0.0,
       "baseline_m3_s": 2.755,
       "k4_min_m3_s": 2.755,
       "k4_max_m3_s": 2.755,
-      "wind_gust_mph": 21.9,
-      "temp_c": 10.9
+      "wind_gust_mph": 25.3,
+      "temp_c": 11.0
     },
     {
       "time_utc": "2026-12-27T22:00",
@@ -129,7 +120,7 @@
       "baseline_m3_s": 2.761,
       "k4_min_m3_s": 2.761,
       "k4_max_m3_s": 2.761,
-      "wind_gust_mph": 19.9,
+      "wind_gust_mph": 22.6,
       "temp_c": 10.4
     },
     {
@@ -138,8 +129,8 @@
       "baseline_m3_s": 2.767,
       "k4_min_m3_s": 2.767,
       "k4_max_m3_s": 2.767,
-      "wind_gust_mph": 22.6,
-      "temp_c": 10.2
+      "wind_gust_mph": 20.8,
+      "temp_c": 10.3
     },
     {
       "time_utc": "2026-12-28T00:00",
@@ -147,8 +138,8 @@
       "baseline_m3_s": 2.773,
       "k4_min_m3_s": 2.773,
       "k4_max_m3_s": 2.773,
-      "wind_gust_mph": 23.0,
-      "temp_c": 10.4
+      "wind_gust_mph": 21.0,
+      "temp_c": 10.5
     },
     {
       "time_utc": "2026-12-28T01:00",
@@ -156,8 +147,8 @@
       "baseline_m3_s": 2.78,
       "k4_min_m3_s": 2.78,
       "k4_max_m3_s": 2.78,
-      "wind_gust_mph": 23.3,
-      "temp_c": 10.2
+      "wind_gust_mph": 21.3,
+      "temp_c": 10.3
     },
     {
       "time_utc": "2026-12-28T02:00",
@@ -165,8 +156,8 @@
       "baseline_m3_s": 2.786,
       "k4_min_m3_s": 2.786,
       "k4_max_m3_s": 2.786,
-      "wind_gust_mph": 20.8,
-      "temp_c": 9.8
+      "wind_gust_mph": 19.7,
+      "temp_c": 10.0
     },
     {
       "time_utc": "2026-12-28T03:00",
@@ -174,8 +165,8 @@
       "baseline_m3_s": 2.792,
       "k4_min_m3_s": 2.792,
       "k4_max_m3_s": 2.792,
-      "wind_gust_mph": 21.3,
-      "temp_c": 9.1
+      "wind_gust_mph": 18.8,
+      "temp_c": 9.2
     },
     {
       "time_utc": "2026-12-28T04:00",
@@ -183,8 +174,8 @@
       "baseline_m3_s": 2.799,
       "k4_min_m3_s": 2.799,
       "k4_max_m3_s": 2.799,
-      "wind_gust_mph": 21.9,
-      "temp_c": 8.6
+      "wind_gust_mph": 17.7,
+      "temp_c": 8.5
     },
     {
       "time_utc": "2026-12-28T05:00",
@@ -192,7 +183,7 @@
       "baseline_m3_s": 2.805,
       "k4_min_m3_s": 2.805,
       "k4_max_m3_s": 2.805,
-      "wind_gust_mph": 22.1,
+      "wind_gust_mph": 23.0,
       "temp_c": 9.2
     },
     {
@@ -425,7 +416,7 @@
       "rain_mm": 0.0,
       "baseline_m3_s": 2.571,
       "k4_min_m3_s": 2.571,
-      "k4_max_m3_s": 2.574,
+      "k4_max_m3_s": 2.575,
       "wind_gust_mph": 17.9,
       "temp_c": 6.1
     },
@@ -495,7 +486,7 @@
     {
       "time_utc": "2026-12-29T15:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 2.49,
+      "baseline_m3_s": 2.491,
       "k4_min_m3_s": 2.484,
       "k4_max_m3_s": 2.497,
       "wind_gust_mph": 25.9,
@@ -560,7 +551,7 @@
       "rain_mm": 0.2,
       "baseline_m3_s": 2.419,
       "k4_min_m3_s": 2.407,
-      "k4_max_m3_s": 2.434,
+      "k4_max_m3_s": 2.435,
       "wind_gust_mph": 30.4,
       "temp_c": 9.9
     },
@@ -603,32 +594,32 @@
   "ml_validation": {
     "qc_status": "PASS",
     "model_name": "IsolationForest (causal 14d warm-up)",
-    "warmup_hours": 356,
-    "forecast_hours": 52,
+    "warmup_hours": 357,
+    "forecast_hours": 51,
     "physical_flags": [],
     "ea_gauge_fresh": true,
-    "ea_gauge_age_hours": 0.47,
+    "ea_gauge_age_hours": 0.37,
     "ml_anomaly_count": 0,
     "ml_anomaly_rate_pct": 0.0,
     "physical_extreme_count": 0,
     "data_glitch_count": 0,
-    "worst_anomaly_score": 0.0735,
+    "worst_anomaly_score": 0.0592,
     "flagged_timestamps_utc": [],
     "anomaly_classifications": [],
     "drift_zscores": {
       "precip": -0.21,
-      "temp": -0.2,
-      "wind_gust": 0.37
+      "temp": -0.22,
+      "wind_gust": 0.33
     },
-    "summary": "QC PASS: 0 physical flag(s); IsolationForest flagged 0/52h (0 physical extreme, 0 data glitch)."
+    "summary": "QC PASS: 0 physical flag(s); IsolationForest flagged 0/51h (0 physical extreme, 0 data glitch)."
   },
   "multimodel_spread": {
     "source": "Open-Meteo Multi-Model API (ECMWF IFS \u00b7 NOAA GFS \u00b7 DWD ICON)",
     "horizon_hours": 72,
     "models": {
       "ECMWF IFS": {
-        "rain_72h_mm": 2.6,
-        "peak_wind_mph": 31.3,
+        "rain_72h_mm": 2.2,
+        "peak_wind_mph": 30.2,
         "min_temp_c": 4.4
       },
       "NOAA GFS": {
@@ -643,8 +634,8 @@
       }
     },
     "spread": {
-      "rain_72h_range_mm": 2.4,
-      "peak_wind_range_mph": 7.4,
+      "rain_72h_range_mm": 2.0,
+      "peak_wind_range_mph": 7.6,
       "min_temp_range_c": 0.9
     },
     "agreement": "MODERATE"
