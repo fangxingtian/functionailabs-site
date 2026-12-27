@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-Minute Gmail GTD Starter Kit — FunctionAI</title>
+  <meta name="description" content="A free, 1-page, tools-agnostic checklist to turn plain Gmail and Google Calendar into a calm GTD system in 10 minutes." />
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 32px 16px 64px;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+    .topbar a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .topbar a:hover { color: var(--ink); }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { opacity: 0.92; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .step {
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+    }
+    .step h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .step .time {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .step p { margin: 6px 0; color: var(--muted); font-size: 15px; }
+    .step ul { margin: 8px 0 0 18px; padding: 0; font-size: 15px; }
+    .step li { margin: 4px 0; }
+    .caveat {
+      margin-top: 24px;
+      padding: 16px 18px;
+      background: #f5f5f4;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .footer-cta {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar, .no-print { display: none !important; }
+      .card { border: none; box-shadow: none; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="/">&larr; Back to FunctionAI</a>
+      <button class="btn no-print" onclick="window.print()">Print / Save as 1-Page PDF</button>
+    </div>
+
+    <main class="card">
+      <span class="eyebrow">Free 1-Page Checklist &middot; Plain Gmail &amp; Calendar</span>
+      <h1>The 10-Minute Gmail GTD Starter Kit</h1>
+      <p class="subtitle">No paid apps, no complex folders. Just a calm, repeatable routine for busy UK business owners using the Google tools already on your desk.</p>
+
+      <section class="step">
+        <h2>1. Create just 2 labels to start <span class="time">2 min</span></h2>
+        <p>Don't build 20 folders. In Gmail, create only two labels:</p>
+        <ul>
+          <li><strong><code>@1-Action</code></strong> — emails that need a real next step from you (&gt; 2 minutes).</li>
+          <li><strong><code>@2-Waiting</code></strong> — emails where you are waiting on a client, supplier, or invoice reply.</li>
+        </ul>
+      </section>
+
+      <section class="step">
+        <h2>2. Apply the 2-Minute Rule once a day <span class="time">4 min</span></h2>
+        <p>Pick one fixed window (e.g., 10:00 AM). Open your top 15 emails and make one decision per email:</p>
+        <ul>
+          <li><strong>Takes &lt; 2 minutes?</strong> Reply now and hit <strong>Archive</strong>.</li>
+          <li><strong>Takes &gt; 2 minutes?</strong> Apply <code>@1-Action</code> and hit <strong>Archive</strong> (it leaves your Inbox, stays in one clean list).</li>
+          <li><strong>Waiting on someone else?</strong> Apply <code>@2-Waiting</code> and hit <strong>Archive</strong>.</li>
+          <li><strong>Reference / receipt?</strong> Just hit <strong>Archive</strong> — Gmail search is faster than filing.</li>
+        </ul>
+      </section>
+
+      <section class="step">
+        <h2>3. Protect your Calendar for hard landscape only <span class="time">2 min</span></h2>
+        <p>Only put <strong>real appointments and hard deadlines</strong> on Google Calendar. Never dump wish-list tasks into your calendar — they belong in <code>@1-Action</code> so your calendar stays trustworthy.</p>
+      </section>
+
+      <section class="step">
+        <h2>4. Run a 5-minute Friday @2-Waiting sweep <span class="time">2 min</span></h2>
+        <p>Every Friday afternoon, open <code>@2-Waiting</code>. Anything sitting there for &gt; 7 days gets a polite 1-line nudge. That single habit stops quotes, approvals, and invoices from quietly dying.</p>
+      </section>
+
+      <div class="caveat">
+        <strong>Honest caveat:</strong> Your Inbox won't hit zero on Day 1, and you don't need it to. Start with today's new emails only — leave older backlog archived or untouched until the 2-label habit feels natural.
+      </div>
+
+      <div class="footer-cta">
+        <span>Built by Fangxing at FunctionAI (UK). No email required — bookmark or print freely.</span>
+        <a class="btn no-print" href="/#contact">Need help wiring this into your team?</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
