@@ -1,9 +1,9 @@
 {
-  "issue_utc": "2026-12-27T19:59:08Z",
+  "issue_utc": "2026-12-27T20:12:59Z",
   "overall_status": "GREEN",
-  "baseline_peak_m3_s": 2.830994919516429,
-  "k4_min_peak_m3_s": 2.830994919516429,
-  "k4_max_peak_m3_s": 2.830994919516429,
+  "baseline_peak_m3_s": 2.8309575296890195,
+  "k4_min_peak_m3_s": 2.8309575296890195,
+  "k4_max_peak_m3_s": 2.8309575296890195,
   "hazards": {
     "flood_rain": {
       "status": "GREEN",
@@ -15,15 +15,15 @@
     },
     "wind_gust": {
       "status": "GREEN",
-      "peak_mph": 27.5,
-      "peak_time_utc": "2026-12-29T14:00",
+      "peak_mph": 30.4,
+      "peak_time_utc": "2026-12-29T22:00",
       "hours_above_amber": 0,
       "amber_mph": 35.0,
       "red_mph": 45.0
     },
     "frost_ice": {
       "status": "GREEN",
-      "min_temp_c": 4.8,
+      "min_temp_c": 4.7,
       "min_time_utc": "2026-12-29T00:00",
       "frost_hours_below_0c": 0,
       "amber_c": 2.0,
@@ -33,24 +33,24 @@
   "ml_validation": {
     "qc_status": "PASS",
     "model_name": "IsolationForest (causal 14d warm-up)",
-    "warmup_hours": 355,
-    "forecast_hours": 53,
+    "warmup_hours": 356,
+    "forecast_hours": 52,
     "physical_flags": [],
     "ea_gauge_fresh": true,
-    "ea_gauge_age_hours": 0.49,
+    "ea_gauge_age_hours": 0.47,
     "ml_anomaly_count": 0,
     "ml_anomaly_rate_pct": 0.0,
     "physical_extreme_count": 0,
     "data_glitch_count": 0,
-    "worst_anomaly_score": 0.0443,
+    "worst_anomaly_score": 0.0735,
     "flagged_timestamps_utc": [],
     "anomaly_classifications": [],
     "drift_zscores": {
-      "precip": -0.18,
-      "temp": -0.13,
-      "wind_gust": 0.3
+      "precip": -0.21,
+      "temp": -0.2,
+      "wind_gust": 0.37
     },
-    "summary": "QC PASS: 0 physical flag(s); IsolationForest flagged 0/53h (0 physical extreme, 0 data glitch)."
+    "summary": "QC PASS: 0 physical flag(s); IsolationForest flagged 0/52h (0 physical extreme, 0 data glitch)."
   },
   "multimodel_spread": {
     "source": "Open-Meteo Multi-Model API (ECMWF IFS \u00b7 NOAA GFS \u00b7 DWD ICON)",
