@@ -1,0 +1,93 @@
+{
+  "issue_utc": "2026-12-28T14:42:36Z",
+  "overall_status": "GREEN",
+  "baseline_peak_m3_s": 2.8256865328610337,
+  "k4_min_peak_m3_s": 2.8256865328610337,
+  "k4_max_peak_m3_s": 2.8256865328610337,
+  "hazards": {
+    "flood_rain": {
+      "status": "GREEN",
+      "peak_m3_s": 2.83,
+      "k4_min_m3_s": 2.83,
+      "k4_max_m3_s": 2.83,
+      "peak_time_utc": "2026-12-28T14:00",
+      "soil_fill_pct": 71.2
+    },
+    "wind_gust": {
+      "status": "GREEN",
+      "peak_mph": 30.4,
+      "peak_time_utc": "2026-12-29T23:00",
+      "hours_above_amber": 0,
+      "amber_mph": 35.0,
+      "red_mph": 45.0
+    },
+    "frost_ice": {
+      "status": "GREEN",
+      "min_temp_c": 4.3,
+      "min_time_utc": "2026-12-30T22:00",
+      "frost_hours_below_0c": 0,
+      "amber_c": 2.0,
+      "red_c": 0.0
+    }
+  },
+  "ml_validation": {
+    "qc_status": "PASS",
+    "model_name": "IsolationForest (causal 14d warm-up)",
+    "warmup_hours": 350,
+    "forecast_hours": 58,
+    "physical_flags": [],
+    "ea_gauge_fresh": true,
+    "ea_gauge_age_hours": 0.46,
+    "ml_anomaly_count": 1,
+    "ml_anomaly_rate_pct": 1.7,
+    "physical_extreme_count": 1,
+    "data_glitch_count": 0,
+    "worst_anomaly_score": -0.0436,
+    "flagged_timestamps_utc": [
+      "2026-12-29T23:00"
+    ],
+    "anomaly_classifications": [
+      {
+        "timestamp_utc": "2026-12-29T23:00",
+        "category": "PHYSICAL_EXTREME",
+        "score": -0.0436,
+        "precip_mm_h": 1.4,
+        "wind_gust_mph": 30.4,
+        "temp_c": 10.2
+      }
+    ],
+    "drift_zscores": {
+      "precip": 0.03,
+      "temp": -0.58,
+      "wind_gust": 0.14
+    },
+    "summary": "QC PASS: 0 physical flag(s); IsolationForest flagged 1/58h (1 physical extreme, 0 data glitch)."
+  },
+  "multimodel_spread": {
+    "source": "Open-Meteo Multi-Model API (ECMWF IFS \u00b7 NOAA GFS \u00b7 DWD ICON)",
+    "horizon_hours": 72,
+    "models": {
+      "ECMWF IFS": {
+        "rain_72h_mm": 1.2,
+        "peak_wind_mph": 30.0,
+        "min_temp_c": 2.9
+      },
+      "NOAA GFS": {
+        "rain_72h_mm": 1.9,
+        "peak_wind_mph": 38.5,
+        "min_temp_c": 2.9
+      },
+      "DWD ICON": {
+        "rain_72h_mm": 1.1,
+        "peak_wind_mph": 28.6,
+        "min_temp_c": 4.8
+      }
+    },
+    "spread": {
+      "rain_72h_range_mm": 0.8,
+      "peak_wind_range_mph": 9.9,
+      "min_temp_range_c": 1.9
+    },
+    "agreement": "MODERATE"
+  }
+}
