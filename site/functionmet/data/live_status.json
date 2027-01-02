@@ -2,34 +2,34 @@
   "catchment_name": "River Ock at Abingdon (NRFA 39081)",
   "calibration_provenance": "K3-RELEASE-001 (2010-2015 holdout: KGE 0.954, NSE 0.912, RMSE 0.559 m3/s)",
   "feed_source": "Open-Meteo Live API",
-  "fetched_utc": "2027-01-01T13:52:06Z",
-  "forecast_start_utc": "2027-01-01T13:00",
-  "forecast_end_utc": "2027-01-03T23:00",
-  "warmup_days": 15,
-  "forecast_hours": 59,
-  "antecedent_soil_fill_pct": 72.55601131508594,
-  "antecedent_routing_fill_pct": 26.596139002736948,
-  "forecast_total_rain_mm": 4.1,
-  "forecast_max_24h_rain_mm": 2.4000000000000012,
-  "baseline_peak_m3_s": 6.030529743968745,
-  "k4_min_peak_m3_s": 5.932384262002962,
-  "k4_max_peak_m3_s": 6.129739330714018,
+  "fetched_utc": "2027-01-02T12:30:50Z",
+  "forecast_start_utc": "2027-01-02T12:00",
+  "forecast_end_utc": "2027-01-04T23:00",
+  "warmup_days": 14,
+  "forecast_hours": 60,
+  "antecedent_soil_fill_pct": 72.43923580384012,
+  "antecedent_routing_fill_pct": 29.357844732643052,
+  "forecast_total_rain_mm": 1.6,
+  "forecast_max_24h_rain_mm": 1.6000000000000003,
+  "baseline_peak_m3_s": 6.150380103758183,
+  "k4_min_peak_m3_s": 6.150380103758183,
+  "k4_max_peak_m3_s": 6.150380103758183,
   "peak_time_utc": "2027-01-03T04:00",
   "scenario_peaks_m3_s": {
-    "baseline": 6.030529743968745,
-    "rain_x08": 5.932384262002962,
-    "rain_x12": 6.129739330714018,
-    "timing_minus3h": 6.049155857333958,
-    "timing_plus3h": 6.001360455818428
+    "baseline": 6.150380103758183,
+    "rain_x08": 6.150380103758183,
+    "rain_x12": 6.150380103758183,
+    "timing_minus3h": 6.150380103758183,
+    "timing_plus3h": 6.150380103758183
   },
   "ea_status": {
-    "source": "UK Environment Agency Live API",
-    "station_label": "Abingdon",
-    "river_name": "River Ock",
-    "latest_level_m": -0.203,
-    "latest_reading_utc": "2027-01-01T13:30:00Z",
+    "source": "UK EA API (Unavailable)",
+    "station_label": "Unavailable",
+    "river_name": "Ock",
+    "latest_level_m": null,
+    "latest_reading_utc": null,
     "active_warnings": [],
-    "note": ""
+    "note": "EA fetch skipped: HTTP Error 429: Too Many Requests"
   },
   "site_assessments": [
     {
@@ -41,19 +41,19 @@
       "wind_status": "GREEN",
       "frost_status": "RED",
       "confidence": "HIGH",
-      "baseline_peak_m3_s": 6.030529743968745,
-      "k4_min_peak_m3_s": 5.932384262002962,
-      "k4_max_peak_m3_s": 6.129739330714018,
+      "baseline_peak_m3_s": 6.150380103758183,
+      "k4_min_peak_m3_s": 6.150380103758183,
+      "k4_max_peak_m3_s": 6.150380103758183,
       "peak_time_utc": "2027-01-03T04:00",
       "amber_threshold_m3_s": 5.5,
       "red_threshold_m3_s": 9.0,
-      "peak_wind_gust_mph": 33.8,
-      "min_temp_c": -3.7,
+      "peak_wind_gust_mph": 29.3,
+      "min_temp_c": -2.7,
       "naive_rain_would_alert": false,
       "false_alarm_suppressed": false,
       "recommended_action": "Inspect site perimeter drainage and stage dewatering pumps; brief site supervisor before 06:30. Delay exterior concrete pours and grit site access paths before 06:00.",
       "notify_channel": "Slack #site-ops-abingdon + Site Supervisor SMS",
-      "rationale": "Flood: peak 6.03 m\u00b3/s crosses AMBER (5.5 m\u00b3/s); K4 upper 6.13 m\u00b3/s. Frost: RED (min -3.7\u00b0C <= 0.0\u00b0C)."
+      "rationale": "Flood: peak 6.15 m\u00b3/s crosses AMBER (5.5 m\u00b3/s); K4 upper 6.15 m\u00b3/s. Frost: RED (min -2.7\u00b0C <= 0.0\u00b0C)."
     },
     {
       "site_id": "SITE-LOG-02",
@@ -64,19 +64,19 @@
       "wind_status": "GREEN",
       "frost_status": "RED",
       "confidence": "HIGH",
-      "baseline_peak_m3_s": 6.030529743968745,
-      "k4_min_peak_m3_s": 5.932384262002962,
-      "k4_max_peak_m3_s": 6.129739330714018,
+      "baseline_peak_m3_s": 6.150380103758183,
+      "k4_min_peak_m3_s": 6.150380103758183,
+      "k4_max_peak_m3_s": 6.150380103758183,
       "peak_time_utc": "2027-01-03T04:00",
       "amber_threshold_m3_s": 7.0,
       "red_threshold_m3_s": 11.5,
-      "peak_wind_gust_mph": 33.8,
-      "min_temp_c": -3.7,
+      "peak_wind_gust_mph": 29.3,
+      "min_temp_c": -2.7,
       "naive_rain_would_alert": false,
       "false_alarm_suppressed": false,
       "recommended_action": "Shift early rural drops by 30 min post-grit and send proactive ETA advisory.",
       "notify_channel": "Teams #dispatch-oxon + Customer Delay Template",
-      "rationale": "Flood: clear (6.13 < 7.0 m\u00b3/s at 73% soil). Frost: RED (min -3.7\u00b0C <= 0.0\u00b0C)."
+      "rationale": "Flood: clear (6.15 < 7.0 m\u00b3/s at 72% soil). Frost: RED (min -2.7\u00b0C <= 0.0\u00b0C)."
     },
     {
       "site_id": "SITE-PRO-03",
@@ -87,578 +87,587 @@
       "wind_status": "GREEN",
       "frost_status": "RED",
       "confidence": "HIGH",
-      "baseline_peak_m3_s": 6.030529743968745,
-      "k4_min_peak_m3_s": 5.932384262002962,
-      "k4_max_peak_m3_s": 6.129739330714018,
+      "baseline_peak_m3_s": 6.150380103758183,
+      "k4_min_peak_m3_s": 6.150380103758183,
+      "k4_max_peak_m3_s": 6.150380103758183,
       "peak_time_utc": "2027-01-03T04:00",
       "amber_threshold_m3_s": 4.5,
       "red_threshold_m3_s": 8.0,
-      "peak_wind_gust_mph": 33.8,
-      "min_temp_c": -3.7,
+      "peak_wind_gust_mph": 29.3,
+      "min_temp_c": -2.7,
       "naive_rain_would_alert": false,
       "false_alarm_suppressed": false,
       "recommended_action": "Run pre-event culvert/gully inspection on ground-floor riverside units and alert on-call facilities lead. Dispatch overnight gritting crew before 05:30 and check exposed external pipework.",
       "notify_channel": "Email Facilities Lead + Tenant Advisory Draft",
-      "rationale": "Flood: peak 6.03 m\u00b3/s crosses AMBER (4.5 m\u00b3/s); K4 upper 6.13 m\u00b3/s. Frost: RED (min -3.7\u00b0C <= 0.0\u00b0C)."
+      "rationale": "Flood: peak 6.15 m\u00b3/s crosses AMBER (4.5 m\u00b3/s); K4 upper 6.15 m\u00b3/s. Frost: RED (min -2.7\u00b0C <= 0.0\u00b0C)."
     }
   ],
   "overall_status": "RED",
   "false_alarms_suppressed_count": 0,
   "hourly_forecast": [
     {
-      "time_utc": "2027-01-01T13:00",
-      "rain_mm": 1.2,
-      "baseline_m3_s": 2.903,
-      "k4_min_m3_s": 2.883,
-      "k4_max_m3_s": 2.907,
-      "wind_gust_mph": 33.8,
-      "temp_c": 1.5
-    },
-    {
-      "time_utc": "2027-01-01T14:00",
-      "rain_mm": 0.1,
-      "baseline_m3_s": 2.975,
-      "k4_min_m3_s": 2.944,
-      "k4_max_m3_s": 2.982,
-      "wind_gust_mph": 27.7,
-      "temp_c": 2.2
-    },
-    {
-      "time_utc": "2027-01-01T15:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 3.042,
-      "k4_min_m3_s": 3.003,
-      "k4_max_m3_s": 3.05,
-      "wind_gust_mph": 25.1,
-      "temp_c": 2.5
-    },
-    {
-      "time_utc": "2027-01-01T16:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 3.108,
-      "k4_min_m3_s": 3.083,
-      "k4_max_m3_s": 3.117,
-      "wind_gust_mph": 25.7,
-      "temp_c": 2.4
-    },
-    {
-      "time_utc": "2027-01-01T17:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 3.173,
-      "k4_min_m3_s": 3.153,
-      "k4_max_m3_s": 3.183,
-      "wind_gust_mph": 18.8,
-      "temp_c": 1.8
-    },
-    {
-      "time_utc": "2027-01-01T18:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 3.238,
-      "k4_min_m3_s": 3.22,
-      "k4_max_m3_s": 3.25,
-      "wind_gust_mph": 17.4,
-      "temp_c": 2.0
-    },
-    {
-      "time_utc": "2027-01-01T19:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 3.304,
-      "k4_min_m3_s": 3.286,
-      "k4_max_m3_s": 3.318,
-      "wind_gust_mph": 20.8,
-      "temp_c": 1.9
-    },
-    {
-      "time_utc": "2027-01-01T20:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 3.371,
-      "k4_min_m3_s": 3.353,
-      "k4_max_m3_s": 3.386,
-      "wind_gust_mph": 18.6,
-      "temp_c": 1.8
-    },
-    {
-      "time_utc": "2027-01-01T21:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 3.439,
-      "k4_min_m3_s": 3.421,
-      "k4_max_m3_s": 3.455,
-      "wind_gust_mph": 17.7,
-      "temp_c": 1.7
-    },
-    {
-      "time_utc": "2027-01-01T22:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 3.508,
-      "k4_min_m3_s": 3.491,
-      "k4_max_m3_s": 3.526,
-      "wind_gust_mph": 15.7,
-      "temp_c": 1.4
-    },
-    {
-      "time_utc": "2027-01-01T23:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 3.579,
-      "k4_min_m3_s": 3.56,
-      "k4_max_m3_s": 3.598,
-      "wind_gust_mph": 17.7,
-      "temp_c": 1.7
-    },
-    {
-      "time_utc": "2027-01-02T00:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 3.65,
-      "k4_min_m3_s": 3.63,
-      "k4_max_m3_s": 3.671,
-      "wind_gust_mph": 16.6,
-      "temp_c": 1.4
-    },
-    {
-      "time_utc": "2027-01-02T01:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 3.723,
-      "k4_min_m3_s": 3.701,
-      "k4_max_m3_s": 3.745,
-      "wind_gust_mph": 19.7,
-      "temp_c": 1.5
-    },
-    {
-      "time_utc": "2027-01-02T02:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 3.797,
-      "k4_min_m3_s": 3.773,
-      "k4_max_m3_s": 3.82,
-      "wind_gust_mph": 20.4,
-      "temp_c": 2.0
-    },
-    {
-      "time_utc": "2027-01-02T03:00",
-      "rain_mm": 0.1,
-      "baseline_m3_s": 3.871,
-      "k4_min_m3_s": 3.845,
-      "k4_max_m3_s": 3.897,
-      "wind_gust_mph": 14.8,
-      "temp_c": 2.4
-    },
-    {
-      "time_utc": "2027-01-02T04:00",
-      "rain_mm": 0.1,
-      "baseline_m3_s": 3.947,
-      "k4_min_m3_s": 3.919,
-      "k4_max_m3_s": 3.975,
-      "wind_gust_mph": 15.9,
-      "temp_c": 2.1
-    },
-    {
-      "time_utc": "2027-01-02T05:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 4.026,
-      "k4_min_m3_s": 3.996,
-      "k4_max_m3_s": 4.057,
-      "wind_gust_mph": 17.0,
-      "temp_c": 2.5
-    },
-    {
-      "time_utc": "2027-01-02T06:00",
-      "rain_mm": 0.2,
-      "baseline_m3_s": 4.11,
-      "k4_min_m3_s": 4.077,
-      "k4_max_m3_s": 4.143,
-      "wind_gust_mph": 16.6,
-      "temp_c": 2.7
-    },
-    {
-      "time_utc": "2027-01-02T07:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 4.194,
-      "k4_min_m3_s": 4.159,
-      "k4_max_m3_s": 4.229,
-      "wind_gust_mph": 13.0,
-      "temp_c": 2.6
-    },
-    {
-      "time_utc": "2027-01-02T08:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 4.278,
-      "k4_min_m3_s": 4.24,
-      "k4_max_m3_s": 4.316,
-      "wind_gust_mph": 15.2,
-      "temp_c": 2.1
-    },
-    {
-      "time_utc": "2027-01-02T09:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 4.363,
-      "k4_min_m3_s": 4.323,
-      "k4_max_m3_s": 4.404,
-      "wind_gust_mph": 14.8,
-      "temp_c": 1.9
-    },
-    {
-      "time_utc": "2027-01-02T10:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 4.449,
-      "k4_min_m3_s": 4.406,
-      "k4_max_m3_s": 4.492,
-      "wind_gust_mph": 13.4,
-      "temp_c": 2.7
-    },
-    {
-      "time_utc": "2027-01-02T11:00",
-      "rain_mm": 0.0,
-      "baseline_m3_s": 4.535,
-      "k4_min_m3_s": 4.49,
-      "k4_max_m3_s": 4.581,
-      "wind_gust_mph": 16.6,
-      "temp_c": 3.6
-    },
-    {
       "time_utc": "2027-01-02T12:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 4.623,
-      "k4_min_m3_s": 4.575,
-      "k4_max_m3_s": 4.672,
-      "wind_gust_mph": 20.1,
-      "temp_c": 4.1
+      "baseline_m3_s": 4.712,
+      "k4_min_m3_s": 4.712,
+      "k4_max_m3_s": 4.712,
+      "wind_gust_mph": 13.0,
+      "temp_c": 3.2
     },
     {
       "time_utc": "2027-01-02T13:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 4.712,
-      "k4_min_m3_s": 4.661,
-      "k4_max_m3_s": 4.763,
-      "wind_gust_mph": 17.4,
-      "temp_c": 4.2
+      "baseline_m3_s": 4.803,
+      "k4_min_m3_s": 4.803,
+      "k4_max_m3_s": 4.803,
+      "wind_gust_mph": 15.7,
+      "temp_c": 3.8
     },
     {
       "time_utc": "2027-01-02T14:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 4.802,
-      "k4_min_m3_s": 4.748,
-      "k4_max_m3_s": 4.856,
-      "wind_gust_mph": 16.3,
-      "temp_c": 4.4
+      "baseline_m3_s": 4.895,
+      "k4_min_m3_s": 4.895,
+      "k4_max_m3_s": 4.895,
+      "wind_gust_mph": 15.2,
+      "temp_c": 3.9
     },
     {
       "time_utc": "2027-01-02T15:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 4.893,
-      "k4_min_m3_s": 4.837,
-      "k4_max_m3_s": 4.95,
-      "wind_gust_mph": 12.5,
-      "temp_c": 4.1
+      "baseline_m3_s": 4.988,
+      "k4_min_m3_s": 4.988,
+      "k4_max_m3_s": 4.988,
+      "wind_gust_mph": 12.1,
+      "temp_c": 3.5
     },
     {
       "time_utc": "2027-01-02T16:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 4.987,
-      "k4_min_m3_s": 4.928,
-      "k4_max_m3_s": 5.047,
-      "wind_gust_mph": 13.6,
-      "temp_c": 3.4
+      "baseline_m3_s": 5.084,
+      "k4_min_m3_s": 5.084,
+      "k4_max_m3_s": 5.084,
+      "wind_gust_mph": 10.7,
+      "temp_c": 1.9
     },
     {
       "time_utc": "2027-01-02T17:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.083,
-      "k4_min_m3_s": 5.021,
-      "k4_max_m3_s": 5.146,
-      "wind_gust_mph": 11.6,
-      "temp_c": 2.4
+      "baseline_m3_s": 5.182,
+      "k4_min_m3_s": 5.182,
+      "k4_max_m3_s": 5.182,
+      "wind_gust_mph": 11.2,
+      "temp_c": 1.4
     },
     {
       "time_utc": "2027-01-02T18:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.181,
-      "k4_min_m3_s": 5.115,
-      "k4_max_m3_s": 5.247,
-      "wind_gust_mph": 12.1,
-      "temp_c": 1.7
+      "baseline_m3_s": 5.282,
+      "k4_min_m3_s": 5.282,
+      "k4_max_m3_s": 5.282,
+      "wind_gust_mph": 12.8,
+      "temp_c": 1.4
     },
     {
       "time_utc": "2027-01-02T19:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.28,
-      "k4_min_m3_s": 5.211,
-      "k4_max_m3_s": 5.349,
-      "wind_gust_mph": 13.9,
-      "temp_c": 1.4
+      "baseline_m3_s": 5.383,
+      "k4_min_m3_s": 5.383,
+      "k4_max_m3_s": 5.383,
+      "wind_gust_mph": 13.0,
+      "temp_c": 0.9
     },
     {
       "time_utc": "2027-01-02T20:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.381,
-      "k4_min_m3_s": 5.309,
-      "k4_max_m3_s": 5.453,
-      "wind_gust_mph": 13.0,
+      "baseline_m3_s": 5.486,
+      "k4_min_m3_s": 5.486,
+      "k4_max_m3_s": 5.486,
+      "wind_gust_mph": 14.3,
       "temp_c": 1.0
     },
     {
       "time_utc": "2027-01-02T21:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.482,
-      "k4_min_m3_s": 5.407,
-      "k4_max_m3_s": 5.558,
+      "baseline_m3_s": 5.59,
+      "k4_min_m3_s": 5.59,
+      "k4_max_m3_s": 5.59,
       "wind_gust_mph": 11.9,
-      "temp_c": 0.3
+      "temp_c": 0.0
     },
     {
       "time_utc": "2027-01-02T22:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.586,
-      "k4_min_m3_s": 5.507,
-      "k4_max_m3_s": 5.665,
-      "wind_gust_mph": 12.8,
-      "temp_c": 0.0
+      "baseline_m3_s": 5.695,
+      "k4_min_m3_s": 5.695,
+      "k4_max_m3_s": 5.695,
+      "wind_gust_mph": 11.4,
+      "temp_c": -0.7
     },
     {
       "time_utc": "2027-01-02T23:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.69,
-      "k4_min_m3_s": 5.608,
-      "k4_max_m3_s": 5.773,
-      "wind_gust_mph": 13.0,
-      "temp_c": -0.3
+      "baseline_m3_s": 5.802,
+      "k4_min_m3_s": 5.802,
+      "k4_max_m3_s": 5.802,
+      "wind_gust_mph": 11.4,
+      "temp_c": -1.1
     },
     {
       "time_utc": "2027-01-03T00:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.795,
-      "k4_min_m3_s": 5.71,
-      "k4_max_m3_s": 5.882,
-      "wind_gust_mph": 11.0,
-      "temp_c": -1.1
+      "baseline_m3_s": 5.909,
+      "k4_min_m3_s": 5.909,
+      "k4_max_m3_s": 5.909,
+      "wind_gust_mph": 9.8,
+      "temp_c": -1.7
     },
     {
       "time_utc": "2027-01-03T01:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.895,
-      "k4_min_m3_s": 5.805,
-      "k4_max_m3_s": 5.985,
-      "wind_gust_mph": 9.8,
-      "temp_c": -1.8
+      "baseline_m3_s": 6.01,
+      "k4_min_m3_s": 6.01,
+      "k4_max_m3_s": 6.01,
+      "wind_gust_mph": 10.3,
+      "temp_c": -2.2
     },
     {
       "time_utc": "2027-01-03T02:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.974,
-      "k4_min_m3_s": 5.881,
-      "k4_max_m3_s": 6.067,
-      "wind_gust_mph": 9.6,
+      "baseline_m3_s": 6.091,
+      "k4_min_m3_s": 6.091,
+      "k4_max_m3_s": 6.091,
+      "wind_gust_mph": 10.3,
       "temp_c": -2.3
     },
     {
       "time_utc": "2027-01-03T03:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 6.018,
-      "k4_min_m3_s": 5.922,
-      "k4_max_m3_s": 6.115,
-      "wind_gust_mph": 9.2,
-      "temp_c": -2.8
+      "baseline_m3_s": 6.137,
+      "k4_min_m3_s": 6.137,
+      "k4_max_m3_s": 6.137,
+      "wind_gust_mph": 9.8,
+      "temp_c": -2.3
     },
     {
       "time_utc": "2027-01-03T04:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 6.031,
-      "k4_min_m3_s": 5.932,
-      "k4_max_m3_s": 6.13,
-      "wind_gust_mph": 7.2,
-      "temp_c": -3.6
+      "baseline_m3_s": 6.15,
+      "k4_min_m3_s": 6.15,
+      "k4_max_m3_s": 6.15,
+      "wind_gust_mph": 10.3,
+      "temp_c": -2.3
     },
     {
       "time_utc": "2027-01-03T05:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 6.02,
-      "k4_min_m3_s": 5.919,
-      "k4_max_m3_s": 6.121,
-      "wind_gust_mph": 7.2,
-      "temp_c": -3.7
+      "baseline_m3_s": 6.139,
+      "k4_min_m3_s": 6.139,
+      "k4_max_m3_s": 6.139,
+      "wind_gust_mph": 9.6,
+      "temp_c": -1.9
     },
     {
       "time_utc": "2027-01-03T06:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.986,
-      "k4_min_m3_s": 5.884,
-      "k4_max_m3_s": 6.09,
-      "wind_gust_mph": 8.5,
-      "temp_c": -3.5
+      "baseline_m3_s": 6.101,
+      "k4_min_m3_s": 6.101,
+      "k4_max_m3_s": 6.101,
+      "wind_gust_mph": 5.8,
+      "temp_c": -2.7
     },
     {
       "time_utc": "2027-01-03T07:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.934,
-      "k4_min_m3_s": 5.83,
-      "k4_max_m3_s": 6.039,
-      "wind_gust_mph": 6.5,
-      "temp_c": -3.5
+      "baseline_m3_s": 6.042,
+      "k4_min_m3_s": 6.042,
+      "k4_max_m3_s": 6.042,
+      "wind_gust_mph": 8.5,
+      "temp_c": -1.5
     },
     {
       "time_utc": "2027-01-03T08:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.877,
-      "k4_min_m3_s": 5.774,
-      "k4_max_m3_s": 5.981,
-      "wind_gust_mph": 5.4,
-      "temp_c": -3.5
+      "baseline_m3_s": 5.979,
+      "k4_min_m3_s": 5.979,
+      "k4_max_m3_s": 5.985,
+      "wind_gust_mph": 13.6,
+      "temp_c": -0.1
     },
     {
       "time_utc": "2027-01-03T09:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.825,
-      "k4_min_m3_s": 5.723,
-      "k4_max_m3_s": 5.928,
-      "wind_gust_mph": 2.5,
-      "temp_c": -2.9
+      "baseline_m3_s": 5.922,
+      "k4_min_m3_s": 5.922,
+      "k4_max_m3_s": 5.934,
+      "wind_gust_mph": 15.2,
+      "temp_c": 1.0
     },
     {
       "time_utc": "2027-01-03T10:00",
-      "rain_mm": 0.05,
-      "baseline_m3_s": 5.775,
-      "k4_min_m3_s": 5.674,
-      "k4_max_m3_s": 5.877,
-      "wind_gust_mph": 5.0,
-      "temp_c": -0.1
+      "rain_mm": 0.0,
+      "baseline_m3_s": 5.865,
+      "k4_min_m3_s": 5.865,
+      "k4_max_m3_s": 5.892,
+      "wind_gust_mph": 15.2,
+      "temp_c": 2.3
     },
     {
       "time_utc": "2027-01-03T11:00",
-      "rain_mm": 0.1,
-      "baseline_m3_s": 5.726,
-      "k4_min_m3_s": 5.625,
-      "k4_max_m3_s": 5.827,
-      "wind_gust_mph": 12.3,
-      "temp_c": 2.1
+      "rain_mm": 0.3,
+      "baseline_m3_s": 5.814,
+      "k4_min_m3_s": 5.809,
+      "k4_max_m3_s": 5.846,
+      "wind_gust_mph": 21.0,
+      "temp_c": 2.6
     },
     {
       "time_utc": "2027-01-03T12:00",
-      "rain_mm": 0.15,
-      "baseline_m3_s": 5.679,
-      "k4_min_m3_s": 5.578,
-      "k4_max_m3_s": 5.781,
-      "wind_gust_mph": 18.6,
-      "temp_c": 3.2
+      "rain_mm": 0.2,
+      "baseline_m3_s": 5.765,
+      "k4_min_m3_s": 5.755,
+      "k4_max_m3_s": 5.801,
+      "wind_gust_mph": 29.3,
+      "temp_c": 3.3
     },
     {
       "time_utc": "2027-01-03T13:00",
-      "rain_mm": 0.2,
-      "baseline_m3_s": 5.635,
-      "k4_min_m3_s": 5.534,
-      "k4_max_m3_s": 5.737,
-      "wind_gust_mph": 18.3,
-      "temp_c": 3.7
+      "rain_mm": 0.6,
+      "baseline_m3_s": 5.726,
+      "k4_min_m3_s": 5.701,
+      "k4_max_m3_s": 5.756,
+      "wind_gust_mph": 19.2,
+      "temp_c": 2.9
     },
     {
       "time_utc": "2027-01-03T14:00",
-      "rain_mm": 0.2,
-      "baseline_m3_s": 5.594,
-      "k4_min_m3_s": 5.492,
-      "k4_max_m3_s": 5.697,
-      "wind_gust_mph": 16.8,
-      "temp_c": 3.9
+      "rain_mm": 0.1,
+      "baseline_m3_s": 5.684,
+      "k4_min_m3_s": 5.653,
+      "k4_max_m3_s": 5.717,
+      "wind_gust_mph": 17.0,
+      "temp_c": 3.6
     },
     {
       "time_utc": "2027-01-03T15:00",
-      "rain_mm": 0.2,
-      "baseline_m3_s": 5.554,
-      "k4_min_m3_s": 5.451,
-      "k4_max_m3_s": 5.658,
-      "wind_gust_mph": 15.4,
-      "temp_c": 4.0
+      "rain_mm": 0.1,
+      "baseline_m3_s": 5.642,
+      "k4_min_m3_s": 5.608,
+      "k4_max_m3_s": 5.676,
+      "wind_gust_mph": 17.4,
+      "temp_c": 3.7
     },
     {
       "time_utc": "2027-01-03T16:00",
-      "rain_mm": 0.5,
-      "baseline_m3_s": 5.522,
-      "k4_min_m3_s": 5.417,
-      "k4_max_m3_s": 5.629,
-      "wind_gust_mph": 14.8,
-      "temp_c": 3.8
-    },
-    {
-      "time_utc": "2027-01-03T17:00",
-      "rain_mm": 0.5,
-      "baseline_m3_s": 5.495,
-      "k4_min_m3_s": 5.386,
-      "k4_max_m3_s": 5.606,
-      "wind_gust_mph": 14.5,
-      "temp_c": 3.5
-    },
-    {
-      "time_utc": "2027-01-03T18:00",
-      "rain_mm": 0.5,
-      "baseline_m3_s": 5.473,
-      "k4_min_m3_s": 5.359,
-      "k4_max_m3_s": 5.587,
+      "rain_mm": 0.0,
+      "baseline_m3_s": 5.599,
+      "k4_min_m3_s": 5.571,
+      "k4_max_m3_s": 5.634,
       "wind_gust_mph": 14.3,
       "temp_c": 3.0
     },
     {
+      "time_utc": "2027-01-03T17:00",
+      "rain_mm": 0.3,
+      "baseline_m3_s": 5.561,
+      "k4_min_m3_s": 5.531,
+      "k4_max_m3_s": 5.594,
+      "wind_gust_mph": 15.9,
+      "temp_c": 1.3
+    },
+    {
+      "time_utc": "2027-01-03T18:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 5.522,
+      "k4_min_m3_s": 5.491,
+      "k4_max_m3_s": 5.553,
+      "wind_gust_mph": 15.0,
+      "temp_c": 1.1
+    },
+    {
       "time_utc": "2027-01-03T19:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.445,
-      "k4_min_m3_s": 5.328,
-      "k4_max_m3_s": 5.562,
-      "wind_gust_mph": 14.3,
-      "temp_c": 2.2
+      "baseline_m3_s": 5.482,
+      "k4_min_m3_s": 5.45,
+      "k4_max_m3_s": 5.513,
+      "wind_gust_mph": 13.2,
+      "temp_c": 0.9
     },
     {
       "time_utc": "2027-01-03T20:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.415,
-      "k4_min_m3_s": 5.296,
-      "k4_max_m3_s": 5.536,
-      "wind_gust_mph": 14.3,
-      "temp_c": 1.4
+      "baseline_m3_s": 5.443,
+      "k4_min_m3_s": 5.415,
+      "k4_max_m3_s": 5.474,
+      "wind_gust_mph": 11.2,
+      "temp_c": 0.2
     },
     {
       "time_utc": "2027-01-03T21:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.386,
-      "k4_min_m3_s": 5.264,
-      "k4_max_m3_s": 5.509,
-      "wind_gust_mph": 14.5,
-      "temp_c": 0.9
+      "baseline_m3_s": 5.404,
+      "k4_min_m3_s": 5.378,
+      "k4_max_m3_s": 5.435,
+      "wind_gust_mph": 15.9,
+      "temp_c": 0.4
     },
     {
       "time_utc": "2027-01-03T22:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.355,
-      "k4_min_m3_s": 5.231,
-      "k4_max_m3_s": 5.481,
-      "wind_gust_mph": 14.8,
-      "temp_c": 1.0
+      "baseline_m3_s": 5.365,
+      "k4_min_m3_s": 5.34,
+      "k4_max_m3_s": 5.396,
+      "wind_gust_mph": 15.7,
+      "temp_c": 0.2
     },
     {
       "time_utc": "2027-01-03T23:00",
       "rain_mm": 0.0,
-      "baseline_m3_s": 5.323,
-      "k4_min_m3_s": 5.197,
-      "k4_max_m3_s": 5.451,
-      "wind_gust_mph": 15.2,
-      "temp_c": 1.4
+      "baseline_m3_s": 5.326,
+      "k4_min_m3_s": 5.299,
+      "k4_max_m3_s": 5.357,
+      "wind_gust_mph": 15.9,
+      "temp_c": 0.2
+    },
+    {
+      "time_utc": "2027-01-04T00:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 5.287,
+      "k4_min_m3_s": 5.257,
+      "k4_max_m3_s": 5.318,
+      "wind_gust_mph": 18.1,
+      "temp_c": 0.4
+    },
+    {
+      "time_utc": "2027-01-04T01:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 5.249,
+      "k4_min_m3_s": 5.217,
+      "k4_max_m3_s": 5.28,
+      "wind_gust_mph": 16.3,
+      "temp_c": 0.4
+    },
+    {
+      "time_utc": "2027-01-04T02:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 5.211,
+      "k4_min_m3_s": 5.178,
+      "k4_max_m3_s": 5.245,
+      "wind_gust_mph": 19.7,
+      "temp_c": 0.4
+    },
+    {
+      "time_utc": "2027-01-04T03:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 5.174,
+      "k4_min_m3_s": 5.138,
+      "k4_max_m3_s": 5.21,
+      "wind_gust_mph": 19.7,
+      "temp_c": 0.2
+    },
+    {
+      "time_utc": "2027-01-04T04:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 5.136,
+      "k4_min_m3_s": 5.098,
+      "k4_max_m3_s": 5.174,
+      "wind_gust_mph": 18.1,
+      "temp_c": -0.3
+    },
+    {
+      "time_utc": "2027-01-04T05:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 5.099,
+      "k4_min_m3_s": 5.059,
+      "k4_max_m3_s": 5.139,
+      "wind_gust_mph": 14.5,
+      "temp_c": -0.7
+    },
+    {
+      "time_utc": "2027-01-04T06:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 5.063,
+      "k4_min_m3_s": 5.021,
+      "k4_max_m3_s": 5.105,
+      "wind_gust_mph": 13.6,
+      "temp_c": -1.0
+    },
+    {
+      "time_utc": "2027-01-04T07:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 5.028,
+      "k4_min_m3_s": 4.984,
+      "k4_max_m3_s": 5.072,
+      "wind_gust_mph": 14.1,
+      "temp_c": -0.7
+    },
+    {
+      "time_utc": "2027-01-04T08:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.992,
+      "k4_min_m3_s": 4.947,
+      "k4_max_m3_s": 5.038,
+      "wind_gust_mph": 16.6,
+      "temp_c": -0.6
+    },
+    {
+      "time_utc": "2027-01-04T09:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.957,
+      "k4_min_m3_s": 4.91,
+      "k4_max_m3_s": 5.005,
+      "wind_gust_mph": 11.6,
+      "temp_c": -0.5
+    },
+    {
+      "time_utc": "2027-01-04T10:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.922,
+      "k4_min_m3_s": 4.872,
+      "k4_max_m3_s": 4.972,
+      "wind_gust_mph": 12.5,
+      "temp_c": 0.9
+    },
+    {
+      "time_utc": "2027-01-04T11:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.886,
+      "k4_min_m3_s": 4.835,
+      "k4_max_m3_s": 4.938,
+      "wind_gust_mph": 13.3,
+      "temp_c": 2.4
+    },
+    {
+      "time_utc": "2027-01-04T12:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.85,
+      "k4_min_m3_s": 4.796,
+      "k4_max_m3_s": 4.904,
+      "wind_gust_mph": 12.1,
+      "temp_c": 3.5
+    },
+    {
+      "time_utc": "2027-01-04T13:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.813,
+      "k4_min_m3_s": 4.758,
+      "k4_max_m3_s": 4.869,
+      "wind_gust_mph": 10.3,
+      "temp_c": 3.7
+    },
+    {
+      "time_utc": "2027-01-04T14:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.776,
+      "k4_min_m3_s": 4.719,
+      "k4_max_m3_s": 4.833,
+      "wind_gust_mph": 7.4,
+      "temp_c": 3.4
+    },
+    {
+      "time_utc": "2027-01-04T15:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.737,
+      "k4_min_m3_s": 4.678,
+      "k4_max_m3_s": 4.797,
+      "wind_gust_mph": 5.4,
+      "temp_c": 3.1
+    },
+    {
+      "time_utc": "2027-01-04T16:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.697,
+      "k4_min_m3_s": 4.636,
+      "k4_max_m3_s": 4.758,
+      "wind_gust_mph": 5.1,
+      "temp_c": 2.6
+    },
+    {
+      "time_utc": "2027-01-04T17:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.655,
+      "k4_min_m3_s": 4.592,
+      "k4_max_m3_s": 4.718,
+      "wind_gust_mph": 5.8,
+      "temp_c": 2.0
+    },
+    {
+      "time_utc": "2027-01-04T18:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.608,
+      "k4_min_m3_s": 4.544,
+      "k4_max_m3_s": 4.673,
+      "wind_gust_mph": 6.9,
+      "temp_c": 1.7
+    },
+    {
+      "time_utc": "2027-01-04T19:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.553,
+      "k4_min_m3_s": 4.487,
+      "k4_max_m3_s": 4.62,
+      "wind_gust_mph": 8.1,
+      "temp_c": 1.8
+    },
+    {
+      "time_utc": "2027-01-04T20:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.479,
+      "k4_min_m3_s": 4.411,
+      "k4_max_m3_s": 4.548,
+      "wind_gust_mph": 9.4,
+      "temp_c": 2.1
+    },
+    {
+      "time_utc": "2027-01-04T21:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.381,
+      "k4_min_m3_s": 4.311,
+      "k4_max_m3_s": 4.452,
+      "wind_gust_mph": 11.0,
+      "temp_c": 2.5
+    },
+    {
+      "time_utc": "2027-01-04T22:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.28,
+      "k4_min_m3_s": 4.208,
+      "k4_max_m3_s": 4.352,
+      "wind_gust_mph": 13.2,
+      "temp_c": 3.0
+    },
+    {
+      "time_utc": "2027-01-04T23:00",
+      "rain_mm": 0.0,
+      "baseline_m3_s": 4.196,
+      "k4_min_m3_s": 4.134,
+      "k4_max_m3_s": 4.27,
+      "wind_gust_mph": 15.7,
+      "temp_c": 3.5
     }
   ],
   "hazards": {
     "flood_rain": {
       "status": "AMBER",
-      "peak_m3_s": 6.03,
-      "k4_min_m3_s": 5.93,
-      "k4_max_m3_s": 6.13,
+      "peak_m3_s": 6.15,
+      "k4_min_m3_s": 6.15,
+      "k4_max_m3_s": 6.15,
       "peak_time_utc": "2027-01-03T04:00",
-      "soil_fill_pct": 72.6
+      "soil_fill_pct": 72.4
     },
     "wind_gust": {
       "status": "GREEN",
-      "peak_mph": 33.8,
-      "peak_time_utc": "2027-01-01T13:00",
+      "peak_mph": 29.3,
+      "peak_time_utc": "2027-01-03T12:00",
       "hours_above_amber": 0,
       "amber_mph": 35.0,
       "red_mph": 45.0
     },
     "frost_ice": {
       "status": "RED",
-      "min_temp_c": -3.7,
-      "min_time_utc": "2027-01-03T05:00",
-      "frost_hours_below_0c": 13,
+      "min_temp_c": -2.7,
+      "min_time_utc": "2027-01-03T06:00",
+      "frost_hours_below_0c": 18,
       "amber_c": 2.0,
       "red_c": 0.0
     }
@@ -666,78 +675,60 @@
   "ml_validation": {
     "qc_status": "PASS",
     "model_name": "IsolationForest (causal 14d warm-up)",
-    "warmup_hours": 349,
-    "forecast_hours": 59,
+    "warmup_hours": 348,
+    "forecast_hours": 60,
     "physical_flags": [],
-    "ea_gauge_fresh": true,
-    "ea_gauge_age_hours": 0.37,
-    "ml_anomaly_count": 3,
-    "ml_anomaly_rate_pct": 5.1,
-    "physical_extreme_count": 3,
+    "ea_gauge_fresh": null,
+    "ea_gauge_age_hours": null,
+    "ml_anomaly_count": 1,
+    "ml_anomaly_rate_pct": 1.7,
+    "physical_extreme_count": 1,
     "data_glitch_count": 0,
-    "worst_anomaly_score": -0.0504,
+    "worst_anomaly_score": -0.0359,
     "flagged_timestamps_utc": [
-      "2027-01-01T13:00",
-      "2027-01-01T14:00",
-      "2027-01-03T11:00"
+      "2027-01-03T13:00"
     ],
     "anomaly_classifications": [
       {
-        "timestamp_utc": "2027-01-01T13:00",
+        "timestamp_utc": "2027-01-03T13:00",
         "category": "PHYSICAL_EXTREME",
-        "score": -0.0429,
-        "precip_mm_h": 1.2,
-        "wind_gust_mph": 33.8,
-        "temp_c": 1.5
-      },
-      {
-        "timestamp_utc": "2027-01-01T14:00",
-        "category": "PHYSICAL_EXTREME",
-        "score": -0.0504,
-        "precip_mm_h": 0.1,
-        "wind_gust_mph": 27.7,
-        "temp_c": 2.2
-      },
-      {
-        "timestamp_utc": "2027-01-03T11:00",
-        "category": "PHYSICAL_EXTREME",
-        "score": -0.029,
-        "precip_mm_h": 0.1,
-        "wind_gust_mph": 12.3,
-        "temp_c": 2.1
+        "score": -0.0359,
+        "precip_mm_h": 0.6,
+        "wind_gust_mph": 19.2,
+        "temp_c": 2.9
       }
     ],
     "drift_zscores": {
-      "precip": -0.06,
-      "temp": -2.34,
-      "wind_gust": -0.68
+      "precip": -0.16,
+      "temp": -1.94,
+      "wind_gust": -0.93
     },
-    "summary": "QC PASS: 0 physical flag(s); IsolationForest flagged 3/59h (3 physical extreme, 0 data glitch)."
+    "summary": "QC PASS: 0 physical flag(s); IsolationForest flagged 1/60h (1 physical extreme, 0 data glitch)."
   },
   "multimodel_spread": {
     "source": "Open-Meteo Multi-Model API (ECMWF IFS \u00b7 NOAA GFS \u00b7 DWD ICON)",
     "horizon_hours": 72,
     "models": {
       "ECMWF IFS": {
-        "rain_72h_mm": 20.4,
-        "peak_wind_mph": 33.1,
-        "min_temp_c": -2.4
+        "rain_72h_mm": 3.4,
+        "peak_wind_mph": 21.9,
+        "min_temp_c": -3.2
       },
       "NOAA GFS": {
-        "rain_72h_mm": 31.7,
-        "peak_wind_mph": 43.2,
-        "min_temp_c": -4.0
+        "rain_72h_mm": 4.7,
+        "peak_wind_mph": 27.1,
+        "min_temp_c": -0.9
       },
       "DWD ICON": {
-        "rain_72h_mm": 22.3,
-        "peak_wind_mph": 32.7,
-        "min_temp_c": -1.1
+        "rain_72h_mm": 1.2,
+        "peak_wind_mph": 18.1,
+        "min_temp_c": -1.2
       }
     },
     "spread": {
-      "rain_72h_range_mm": 11.3,
-      "peak_wind_range_mph": 10.5,
-      "min_temp_range_c": 2.9
+      "rain_72h_range_mm": 3.5,
+      "peak_wind_range_mph": 9.0,
+      "min_temp_range_c": 2.3
     },
     "agreement": "MODERATE"
   }
